@@ -21,7 +21,7 @@ const ForgotPassword = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-  
+
   // Security question flow
   const [showSecurityQuestion, setShowSecurityQuestion] = useState(false);
   const [securityQuestion, setSecurityQuestion] = useState('');
@@ -92,25 +92,28 @@ const ForgotPassword = () => {
   // RENDER
   // -----------------------------------------
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-700 py-12 px-4">
-      <div className="max-w-md w-full bg-gray-800 rounded-lg shadow-md p-8">
-        <h1 className="text-2xl font-bold text-center text-gray-100 mb-2">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-tertiary)] py-12 px-4">
+      <div className="max-w-md w-full glass p-8">
+        <h1
+          className="text-2xl font-bold text-center mb-2"
+          style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}
+        >
           Forgot Password
         </h1>
-        <p className="text-center text-gray-400 mb-6">
-          {showSecurityQuestion 
+        <p className="text-center text-[var(--text-muted)] mb-6">
+          {showSecurityQuestion
             ? 'Answer your security question to reset your password.'
             : 'Enter your email to receive a password reset link.'}
         </p>
 
         {error && (
-          <div className="bg-red-900/30 text-red-400 p-3 rounded-md mb-4 text-sm">
+          <div className="bg-[var(--danger-muted)] text-[var(--danger)] p-3 rounded-md mb-4 text-sm">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="bg-green-900/30 text-green-400 p-3 rounded-md mb-4 text-sm">
+          <div className="bg-[var(--success-muted)] text-[var(--success)] p-3 rounded-md mb-4 text-sm">
             {success}
           </div>
         )}
@@ -121,7 +124,7 @@ const ForgotPassword = () => {
         {!showSecurityQuestion && !success && (
           <form onSubmit={handleEmailReset} className="space-y-4">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor="email" className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
                 Email Address
               </label>
               <input
@@ -130,7 +133,7 @@ const ForgotPassword = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 bg-gray-700 text-gray-100"
+                className="input w-full"
                 placeholder="you@example.com"
               />
             </div>
@@ -138,21 +141,21 @@ const ForgotPassword = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-amber-500 text-gray-900 py-2 px-4 rounded-md hover:bg-amber-600 disabled:opacity-50"
+              className="btn btn-primary w-full disabled:opacity-50"
             >
               {loading ? 'Sending...' : 'Send Reset Link'}
             </button>
 
             {/* Alternative: Security Question */}
-            <div className="text-center pt-4 border-t">
-              <p className="text-sm text-gray-400 mb-2">
+            <div className="text-center pt-4 border-t border-[var(--glass-border)]">
+              <p className="text-sm text-[var(--text-muted)] mb-2">
                 Can't access your email?
               </p>
               <button
                 type="button"
                 onClick={handleTrySecurityQuestion}
                 disabled={loading}
-                className="text-amber-500 hover:underline text-sm"
+                className="text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline text-sm"
               >
                 Try Security Question Instead
               </button>
@@ -166,16 +169,16 @@ const ForgotPassword = () => {
         {showSecurityQuestion && !resetToken && (
           <form onSubmit={handleVerifySecurityAnswer} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
                 Security Question
               </label>
-              <p className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-gray-300">
+              <p className="w-full px-3 py-2 bg-[var(--bg-tertiary)] border border-[var(--glass-border)] rounded-md text-[var(--text-secondary)]">
                 {securityQuestion}
               </p>
             </div>
 
             <div>
-              <label htmlFor="securityAnswer" className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor="securityAnswer" className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
                 Your Answer
               </label>
               <input
@@ -184,10 +187,10 @@ const ForgotPassword = () => {
                 value={securityAnswer}
                 onChange={(e) => setSecurityAnswer(e.target.value)}
                 required
-                className="w-full px-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 bg-gray-700 text-gray-100"
+                className="input w-full"
                 placeholder="Enter your answer"
               />
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-[var(--text-muted)] mt-1">
                 Answer is case-insensitive
               </p>
             </div>
@@ -195,7 +198,7 @@ const ForgotPassword = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-amber-500 text-gray-900 py-2 px-4 rounded-md hover:bg-amber-600 disabled:opacity-50"
+              className="btn btn-primary w-full disabled:opacity-50"
             >
               {loading ? 'Verifying...' : 'Verify Answer'}
             </button>
@@ -208,7 +211,7 @@ const ForgotPassword = () => {
                 setSecurityAnswer('');
                 setError('');
               }}
-              className="w-full text-gray-400 hover:text-gray-200 text-sm"
+              className="w-full text-[var(--text-muted)] hover:text-[var(--text-primary)] text-sm"
             >
               ← Back to email reset
             </button>
@@ -218,9 +221,9 @@ const ForgotPassword = () => {
         {/* ============================================ */}
         {/* BACK TO LOGIN */}
         {/* ============================================ */}
-        <p className="mt-6 text-center text-sm text-gray-400">
+        <p className="mt-6 text-center text-sm text-[var(--text-muted)]">
           Remember your password?{' '}
-          <Link to="/login" className="text-amber-500 hover:underline">
+          <Link to="/login" className="text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline">
             Login
           </Link>
         </p>
