@@ -83,24 +83,24 @@ function AccordionSection({ title, icon, children, defaultOpen = false }) {
 
   return (
     <div className={`border rounded-lg overflow-hidden transition-all ${
-      isOpen ? 'border-amber-500 ring-2 ring-amber-500/20' : 'border-gray-600'
+      isOpen ? 'border-[var(--accent)] ring-2 ring-[var(--accent-muted)]' : 'border-[var(--glass-border)]'
     }`}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full px-4 py-3 flex items-center justify-between transition-colors bg-gray-700 hover:bg-gray-600"
+        className="w-full px-4 py-3 flex items-center justify-between transition-colors bg-[var(--bg-tertiary)] hover:bg-[var(--bg-tertiary)]"
       >
         <div className="flex items-center space-x-2">
           {isAppIconName ? (
-            <AppIcon name={icon} size="lg" className="text-gray-400" />
+            <AppIcon name={icon} size="lg" className="text-[var(--text-muted)]" />
           ) : (
             <span className="text-lg">{icon}</span>
           )}
-          <span className="font-medium text-gray-100">{title}</span>
+          <span className="font-medium text-[var(--text-primary)] font-display">{title}</span>
         </div>
-        <AppIcon name="chevron-down" size="md" className={`transform transition-transform text-amber-500 ${isOpen ? 'rotate-180' : ''}`} />
+        <AppIcon name="chevron-down" size="md" className={`transform transition-transform text-[var(--accent)] ${isOpen ? 'rotate-180' : ''}`} />
       </button>
       {isOpen && (
-        <div className="p-4 bg-gray-800 border-t border-gray-600">
+        <div className="p-4 glass border-t border-[var(--glass-border)]">
           {children}
         </div>
       )}
@@ -118,25 +118,25 @@ function ProbabilityBar({ label, value, color = 'blue', showPercentage = true })
   
   // Color mappings
   const colorClasses = {
-    blue: 'bg-blue-500',
-    green: 'bg-green-500',
-    red: 'bg-red-500',
-    yellow: 'bg-yellow-500',
+    blue: 'bg-[var(--accent)]',
+    green: 'bg-[var(--success)]',
+    red: 'bg-[var(--danger)]',
+    yellow: 'bg-[var(--warning)]',
     purple: 'bg-purple-500',
-    gray: 'bg-gray-400',
+    gray: 'bg-[var(--text-muted)]',
   };
 
   return (
     <div className="flex items-center space-x-2">
-      <span className="text-sm text-gray-400 w-24 truncate">{label}</span>
-      <div className="flex-1 bg-gray-600 rounded-full h-4 overflow-hidden">
+      <span className="text-sm text-[var(--text-muted)] w-24 truncate">{label}</span>
+      <div className="flex-1 bg-[var(--bg-tertiary)] rounded-full h-4 overflow-hidden">
         <div
           className={`h-full ${colorClasses[color] || colorClasses.blue} rounded-full transition-all duration-300`}
           style={{ width: `${percentage}%` }}
         />
       </div>
       {showPercentage && (
-        <span className="text-sm font-medium text-gray-200 w-12 text-right">{percentage.toFixed(1)}%</span>
+        <span className="text-sm font-medium text-[var(--text-primary)] w-12 text-right">{percentage.toFixed(1)}%</span>
       )}
     </div>
   );
@@ -149,17 +149,17 @@ function ProbabilityBar({ label, value, color = 'blue', showPercentage = true })
 function ThreeWayProbability({ home, draw, away, homeLabel = 'Home', drawLabel = 'Draw', awayLabel = 'Away' }) {
   return (
     <div className="grid grid-cols-3 gap-4 text-center">
-      <div className="bg-blue-900/30 rounded-lg p-3">
-        <div className="text-2xl font-bold text-blue-400">{parseFloat(home).toFixed(1)}%</div>
-        <div className="text-xs text-gray-400 mt-1">{homeLabel}</div>
+      <div className="glass rounded-lg p-3">
+        <div className="text-2xl font-bold text-[var(--accent)] font-display">{parseFloat(home).toFixed(1)}%</div>
+        <div className="text-xs text-[var(--text-muted)] mt-1">{homeLabel}</div>
       </div>
-      <div className="bg-gray-700 rounded-lg p-3">
-        <div className="text-2xl font-bold text-gray-300">{parseFloat(draw).toFixed(1)}%</div>
-        <div className="text-xs text-gray-400 mt-1">{drawLabel}</div>
+      <div className="glass rounded-lg p-3">
+        <div className="text-2xl font-bold text-[var(--text-secondary)] font-display">{parseFloat(draw).toFixed(1)}%</div>
+        <div className="text-xs text-[var(--text-muted)] mt-1">{drawLabel}</div>
       </div>
-      <div className="bg-red-900/30 rounded-lg p-3">
-        <div className="text-2xl font-bold text-red-400">{parseFloat(away).toFixed(1)}%</div>
-        <div className="text-xs text-gray-400 mt-1">{awayLabel}</div>
+      <div className="glass rounded-lg p-3">
+        <div className="text-2xl font-bold text-[var(--danger)] font-display">{parseFloat(away).toFixed(1)}%</div>
+        <div className="text-xs text-[var(--text-muted)] mt-1">{awayLabel}</div>
       </div>
     </div>
   );
@@ -172,13 +172,13 @@ function ThreeWayProbability({ home, draw, away, homeLabel = 'Home', drawLabel =
 function YesNoProbability({ yes, no, yesLabel = 'Yes', noLabel = 'No' }) {
   return (
     <div className="grid grid-cols-2 gap-4 text-center">
-      <div className="bg-green-900/30 rounded-lg p-3">
-        <div className="text-2xl font-bold text-green-400">{parseFloat(yes).toFixed(1)}%</div>
-        <div className="text-xs text-gray-400 mt-1">{yesLabel}</div>
+      <div className="glass rounded-lg p-3">
+        <div className="text-2xl font-bold text-[var(--success)] font-display">{parseFloat(yes).toFixed(1)}%</div>
+        <div className="text-xs text-[var(--text-muted)] mt-1">{yesLabel}</div>
       </div>
-      <div className="bg-red-900/30 rounded-lg p-3">
-        <div className="text-2xl font-bold text-red-400">{parseFloat(no).toFixed(1)}%</div>
-        <div className="text-xs text-gray-400 mt-1">{noLabel}</div>
+      <div className="glass rounded-lg p-3">
+        <div className="text-2xl font-bold text-[var(--danger)] font-display">{parseFloat(no).toFixed(1)}%</div>
+        <div className="text-xs text-[var(--text-muted)] mt-1">{noLabel}</div>
       </div>
     </div>
   );
@@ -194,14 +194,14 @@ function MatchResultSection({ predictions, homeTeam, awayTeam }) {
   const firstHalfWinner = predictions.find(p => p.type_id === PREDICTION_TYPES.FIRST_HALF_WINNER);
 
   if (!fulltimeResult) {
-    return <div className="text-gray-500 text-center py-2">No match result predictions available</div>;
+    return <div className="text-[var(--text-muted)] text-center py-2">No match result predictions available</div>;
   }
 
   return (
     <div className="space-y-6">
       {/* Fulltime Result */}
       <div>
-        <h4 className="text-sm font-medium text-gray-300 mb-3">Full Time Result</h4>
+        <h4 className="text-sm font-medium text-[var(--text-secondary)] mb-3 font-display">Full Time Result</h4>
         <ThreeWayProbability 
           home={fulltimeResult.predictions?.home || 0}
           draw={fulltimeResult.predictions?.draw || 0}
@@ -214,25 +214,25 @@ function MatchResultSection({ predictions, homeTeam, awayTeam }) {
       {/* Double Chance */}
       {doubleChance && (
         <div>
-          <h4 className="text-sm font-medium text-gray-300 mb-3">Double Chance</h4>
+          <h4 className="text-sm font-medium text-[var(--text-secondary)] mb-3 font-display">Double Chance</h4>
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="bg-blue-900/30 rounded-lg p-2">
-              <div className="text-lg font-bold text-blue-400">
+            <div className="glass rounded-lg p-2">
+              <div className="text-lg font-bold text-[var(--accent)] font-display">
                 {parseFloat(doubleChance.predictions?.draw_home || 0).toFixed(1)}%
               </div>
-              <div className="text-xs text-gray-400">Home or Draw</div>
+              <div className="text-xs text-[var(--text-muted)]">Home or Draw</div>
             </div>
-            <div className="bg-purple-900/30 rounded-lg p-2">
-              <div className="text-lg font-bold text-purple-400">
+            <div className="glass rounded-lg p-2">
+              <div className="text-lg font-bold text-purple-400 font-display">
                 {parseFloat(doubleChance.predictions?.home_away || 0).toFixed(1)}%
               </div>
-              <div className="text-xs text-gray-400">Home or Away</div>
+              <div className="text-xs text-[var(--text-muted)]">Home or Away</div>
             </div>
-            <div className="bg-red-900/30 rounded-lg p-2">
-              <div className="text-lg font-bold text-red-400">
+            <div className="glass rounded-lg p-2">
+              <div className="text-lg font-bold text-[var(--danger)] font-display">
                 {parseFloat(doubleChance.predictions?.draw_away || 0).toFixed(1)}%
               </div>
-              <div className="text-xs text-gray-400">Away or Draw</div>
+              <div className="text-xs text-[var(--text-muted)]">Away or Draw</div>
             </div>
           </div>
         </div>
@@ -241,7 +241,7 @@ function MatchResultSection({ predictions, homeTeam, awayTeam }) {
       {/* First Half Winner */}
       {firstHalfWinner && (
         <div>
-          <h4 className="text-sm font-medium text-gray-300 mb-3">First Half Winner</h4>
+          <h4 className="text-sm font-medium text-[var(--text-secondary)] mb-3 font-display">First Half Winner</h4>
           <ThreeWayProbability 
             home={firstHalfWinner.predictions?.home || 0}
             draw={firstHalfWinner.predictions?.draw || 0}
@@ -271,7 +271,7 @@ function GoalsSection({ predictions, homeTeam, awayTeam }) {
       {/* BTTS */}
       {btts && (
         <div>
-          <h4 className="text-sm font-medium text-gray-300 mb-3">Both Teams To Score (BTTS)</h4>
+          <h4 className="text-sm font-medium text-[var(--text-secondary)] mb-3 font-display">Both Teams To Score (BTTS)</h4>
           <YesNoProbability 
             yes={btts.predictions?.yes || 0}
             no={btts.predictions?.no || 0}
@@ -282,7 +282,7 @@ function GoalsSection({ predictions, homeTeam, awayTeam }) {
       {/* Team to Score First */}
       {teamToScoreFirst && (
         <div>
-          <h4 className="text-sm font-medium text-gray-300 mb-3">Team To Score First</h4>
+          <h4 className="text-sm font-medium text-[var(--text-secondary)] mb-3 font-display">Team To Score First</h4>
           <ThreeWayProbability 
             home={teamToScoreFirst.predictions?.home || 0}
             draw={teamToScoreFirst.predictions?.draw || 0}
@@ -296,7 +296,7 @@ function GoalsSection({ predictions, homeTeam, awayTeam }) {
 
       {/* Over/Under Goals */}
       <div>
-        <h4 className="text-sm font-medium text-gray-300 mb-3">Total Goals Over/Under</h4>
+        <h4 className="text-sm font-medium text-[var(--text-secondary)] mb-3 font-display">Total Goals Over/Under</h4>
         <div className="space-y-2">
           {over15 && (
             <ProbabilityBar 
@@ -356,7 +356,7 @@ function TeamGoalsSection({ predictions, homeTeam, awayTeam }) {
           {homeTeam?.image_path && (
             <img src={homeTeam.image_path} alt={homeTeam.name} className="w-5 h-5 object-contain" />
           )}
-          <h4 className="text-sm font-medium text-gray-300">{homeTeam?.name || 'Home'} Goals</h4>
+          <h4 className="text-sm font-medium text-[var(--text-secondary)]">{homeTeam?.name || 'Home'} Goals</h4>
         </div>
         <div className="space-y-2">
           {homeOver05 && (
@@ -380,7 +380,7 @@ function TeamGoalsSection({ predictions, homeTeam, awayTeam }) {
           {awayTeam?.image_path && (
             <img src={awayTeam.image_path} alt={awayTeam.name} className="w-5 h-5 object-contain" />
           )}
-          <h4 className="text-sm font-medium text-gray-300">{awayTeam?.name || 'Away'} Goals</h4>
+          <h4 className="text-sm font-medium text-[var(--text-secondary)]">{awayTeam?.name || 'Away'} Goals</h4>
         </div>
         <div className="space-y-2">
           {awayOver05 && (
@@ -408,7 +408,7 @@ function CorrectScoreSection({ predictions, homeTeam, awayTeam }) {
   const correctScore = predictions.find(p => p.type_id === PREDICTION_TYPES.CORRECT_SCORE);
   
   if (!correctScore?.predictions?.scores) {
-    return <div className="text-gray-500 text-center py-2">No correct score predictions available</div>;
+    return <div className="text-[var(--text-muted)] text-center py-2">No correct score predictions available</div>;
   }
 
   const scores = correctScore.predictions.scores;
@@ -432,20 +432,19 @@ function CorrectScoreSection({ predictions, homeTeam, awayTeam }) {
     <div className="space-y-4">
       {/* Top Scores */}
       <div>
-        <h4 className="text-sm font-medium text-gray-300 mb-3">Most Likely Scores</h4>
+        <h4 className="text-sm font-medium text-[var(--text-secondary)] mb-3 font-display">Most Likely Scores</h4>
         <div className="grid grid-cols-3 gap-2">
           {topScores.map(({ score, probability }) => {
             // Determine if home win, draw, or away win
             const [home, away] = score.split('-').map(Number);
-            let bgColor = 'bg-gray-700';
-            let textColor = 'text-gray-100';
-            if (home > away) { bgColor = 'bg-blue-900/30'; textColor = 'text-blue-400'; }
-            else if (away > home) { bgColor = 'bg-red-900/30'; textColor = 'text-red-400'; }
+            let textColor = 'text-[var(--text-primary)]';
+            if (home > away) { textColor = 'text-[var(--accent)]'; }
+            else if (away > home) { textColor = 'text-[var(--danger)]'; }
 
             return (
-              <div key={score} className={`${bgColor} rounded-lg p-2 text-center`}>
-                <div className={`text-lg font-bold ${textColor}`}>{score}</div>
-                <div className="text-xs text-gray-400">{probability.toFixed(1)}%</div>
+              <div key={score} className="glass rounded-lg p-2 text-center">
+                <div className={`text-lg font-bold ${textColor} font-display`}>{score}</div>
+                <div className="text-xs text-[var(--text-muted)]">{probability.toFixed(1)}%</div>
               </div>
             );
           })}
@@ -457,7 +456,7 @@ function CorrectScoreSection({ predictions, homeTeam, awayTeam }) {
         <>
           <button
             onClick={() => setShowAll(!showAll)}
-            className="w-full py-2 text-sm text-amber-500 hover:text-amber-400 hover:bg-gray-700 rounded-md transition-colors flex items-center justify-center space-x-1"
+            className="w-full py-2 text-sm text-[var(--accent)] hover:text-[var(--accent-hover)] hover:bg-[var(--bg-tertiary)] rounded-md transition-colors flex items-center justify-center space-x-1"
           >
             <span>{showAll ? '▲' : '▼'}</span>
             <span>{showAll ? 'Show Less' : `Show All Scores (${otherScores.length} more)`}</span>
@@ -466,9 +465,9 @@ function CorrectScoreSection({ predictions, homeTeam, awayTeam }) {
           {showAll && (
             <div className="grid grid-cols-4 gap-2">
               {otherScores.map(({ score, probability }) => (
-                <div key={score} className="bg-gray-700 rounded p-1.5 text-center text-xs">
+                <div key={score} className="glass rounded p-1.5 text-center text-xs">
                   <div className="font-medium">{score}</div>
-                  <div className="text-gray-400">{probability.toFixed(1)}%</div>
+                  <div className="text-[var(--text-muted)]">{probability.toFixed(1)}%</div>
                 </div>
               ))}
             </div>
@@ -496,7 +495,7 @@ function CornersSection({ predictions }) {
   ].filter(p => p.data); // Only include predictions that exist
 
   if (cornerPredictions.length === 0) {
-    return <div className="text-gray-500 text-center py-2">No corner predictions available</div>;
+    return <div className="text-[var(--text-muted)] text-center py-2">No corner predictions available</div>;
   }
 
   return (
@@ -520,7 +519,7 @@ function HalfTimeFullTimeSection({ predictions, homeTeam, awayTeam }) {
   const htft = predictions.find(p => p.type_id === PREDICTION_TYPES.HTFT);
   
   if (!htft?.predictions) {
-    return <div className="text-gray-500 text-center py-2">No HT/FT predictions available</div>;
+    return <div className="text-[var(--text-muted)] text-center py-2">No HT/FT predictions available</div>;
   }
 
   const htftData = htft.predictions;
@@ -548,21 +547,20 @@ function HalfTimeFullTimeSection({ predictions, homeTeam, awayTeam }) {
       <div className="grid grid-cols-3 gap-2">
         {sortedCombinations.map(({ label, probability, ft }) => {
           // Color based on full time result
-          let bgColor = 'bg-gray-700';
-          let textColor = 'text-gray-100';
-          if (ft === 'home') { bgColor = 'bg-blue-900/30'; textColor = 'text-blue-400'; }
-          else if (ft === 'away') { bgColor = 'bg-red-900/30'; textColor = 'text-red-400'; }
+          let textColor = 'text-[var(--text-primary)]';
+          if (ft === 'home') { textColor = 'text-[var(--accent)]'; }
+          else if (ft === 'away') { textColor = 'text-[var(--danger)]'; }
 
           return (
-            <div key={label} className={`${bgColor} rounded-lg p-2 text-center`}>
+            <div key={label} className="glass rounded-lg p-2 text-center">
               <div className={`text-sm font-bold ${textColor}`}>{label}</div>
-              <div className="text-xs text-gray-400">{probability.toFixed(1)}%</div>
+              <div className="text-xs text-[var(--text-muted)]">{probability.toFixed(1)}%</div>
             </div>
           );
         })}
       </div>
       
-      <div className="text-xs text-gray-500 text-center">
+      <div className="text-xs text-[var(--text-muted)] text-center">
         Format: Half Time / Full Time (e.g., H/A = Home leading at HT, Away wins)
       </div>
     </div>
@@ -602,12 +600,12 @@ export default function MatchPredictions({ fixtureId, homeTeam, awayTeam }) {
   // Loading state
   if (loading) {
     return (
-      <div className="bg-gray-800 rounded-lg shadow-md p-6">
+      <div className="glass rounded-lg shadow-md p-6">
         <div className="flex items-center space-x-2 mb-4">
           <img src={aiPredictionsIcon} alt="AI Predictions" className="w-16 h-16 object-contain" />
-          <h2 className="text-lg font-semibold text-gray-100">AI Predictions</h2>
+          <h2 className="text-lg font-semibold text-[var(--text-primary)] font-display">AI Predictions</h2>
         </div>
-        <div className="text-center py-8 text-gray-500">
+        <div className="text-center py-8 text-[var(--text-muted)]">
           <div className="animate-pulse">Loading predictions...</div>
         </div>
       </div>
@@ -617,12 +615,12 @@ export default function MatchPredictions({ fixtureId, homeTeam, awayTeam }) {
   // Error state
   if (error) {
     return (
-      <div className="bg-gray-800 rounded-lg shadow-md p-6">
+      <div className="glass rounded-lg shadow-md p-6">
         <div className="flex items-center space-x-2 mb-4">
           <img src={aiPredictionsIcon} alt="AI Predictions" className="w-16 h-16 object-contain" />
-          <h2 className="text-lg font-semibold text-gray-100">AI Predictions</h2>
+          <h2 className="text-lg font-semibold text-[var(--text-primary)] font-display">AI Predictions</h2>
         </div>
-        <div className="text-center py-4 text-red-500">
+        <div className="text-center py-4 text-[var(--danger)]">
           {error}
         </div>
       </div>
@@ -632,12 +630,12 @@ export default function MatchPredictions({ fixtureId, homeTeam, awayTeam }) {
   // No predictions available
   if (predictions.length === 0) {
     return (
-      <div className="bg-gray-800 rounded-lg shadow-md p-6">
+      <div className="glass rounded-lg shadow-md p-6">
         <div className="flex items-center space-x-2 mb-4">
           <img src={aiPredictionsIcon} alt="AI Predictions" className="w-16 h-16 object-contain" />
-          <h2 className="text-lg font-semibold text-gray-100">AI Predictions</h2>
+          <h2 className="text-lg font-semibold text-[var(--text-primary)] font-display">AI Predictions</h2>
         </div>
-        <div className="text-center py-4 text-gray-500">
+        <div className="text-center py-4 text-[var(--text-muted)]">
           No predictions available for this fixture yet.
         </div>
       </div>
@@ -646,27 +644,27 @@ export default function MatchPredictions({ fixtureId, homeTeam, awayTeam }) {
 
   // Main render
   return (
-    <div className="bg-gray-800 rounded-lg shadow-md p-6">
+    <div className="glass rounded-lg shadow-md p-6">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-2">
           <img src={aiPredictionsIcon} alt="AI Predictions" className="w-16 h-16 object-contain" />
-          <h2 className="text-lg font-semibold text-gray-100">AI Predictions</h2>
-          <span className="text-xs text-gray-400 bg-gray-600 px-2 py-0.5 rounded">
+          <h2 className="text-lg font-semibold text-[var(--text-primary)] font-display">AI Predictions</h2>
+          <span className="text-xs text-[var(--text-muted)] bg-[var(--bg-tertiary)] px-2 py-0.5 rounded">
             {predictions.length} markets
           </span>
         </div>
       </div>
 
       {/* AI Predictions Info */}
-      <div className="mb-4 p-4 bg-blue-900/30 border border-blue-700 rounded-lg text-sm text-blue-300">
+      <div className="mb-4 p-4 bg-[var(--accent-muted)] border border-[var(--glass-border)] rounded-lg text-sm text-[var(--accent)]">
         <p className="mb-3">
           AI Predictions are from Sportsmonks'{' '}
           <a
             href="https://www.sportmonks.com/football-api/football-predictions-api/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-amber-500 hover:text-amber-400 underline font-medium"
+            className="text-[var(--accent)] hover:text-[var(--accent-hover)] underline font-medium"
           >
             Football Predictions API
           </a>
@@ -677,15 +675,15 @@ export default function MatchPredictions({ fixtureId, homeTeam, awayTeam }) {
         <div className="flex flex-col sm:flex-row sm:space-x-3 space-y-2 sm:space-y-0">
           <Link
             to="/model-architecture"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-900/50 hover:bg-blue-800/50 text-blue-300 rounded-full text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--accent-muted)] hover:bg-[var(--bg-tertiary)] text-[var(--accent)] rounded-full text-sm font-medium transition-colors"
           >
-            <AppIcon name="brain" size="sm" className="text-blue-300" /> Model Architecture
+            <AppIcon name="brain" size="sm" className="text-[var(--accent)]" /> Model Architecture
           </Link>
           <Link
             to="/model-performance"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-900/50 hover:bg-blue-800/50 text-blue-300 rounded-full text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--accent-muted)] hover:bg-[var(--bg-tertiary)] text-[var(--accent)] rounded-full text-sm font-medium transition-colors"
           >
-            <AppIcon name="stats" size="sm" className="text-blue-300" /> Model's Prediction Accuracy
+            <AppIcon name="stats" size="sm" className="text-[var(--accent)]" /> Model's Prediction Accuracy
           </Link>
         </div>
       </div>

@@ -218,7 +218,7 @@ const SquadRoster = ({ teamId }) => {
   const SortIndicator = ({ column }) => {
     if (sortColumn !== column) return null;
     return (
-      <span className="ml-1 text-blue-600">
+      <span className="ml-1 text-[var(--accent)]">
         {sortDirection === 'asc' ? '↑' : '↓'}
       </span>
     );
@@ -242,11 +242,11 @@ const SquadRoster = ({ teamId }) => {
               onError={(e) => { e.target.style.display = 'none'; }}
             />
           ) : (
-            <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center text-gray-500 text-xs md:text-sm flex-shrink-0">
+            <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-white flex items-center justify-center text-[var(--text-muted)] text-xs md:text-sm flex-shrink-0">
               ?
             </div>
           )}
-          <span className="font-medium text-gray-100 truncate max-w-[90px] md:max-w-none">{value}</span>
+          <span className="font-medium text-[var(--text-primary)] truncate max-w-[90px] md:max-w-none">{value}</span>
         </div>
       );
     }
@@ -255,11 +255,11 @@ const SquadRoster = ({ teamId }) => {
     if (column.key === 'positionId') {
       return (
         <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
-          value === 24 ? 'bg-yellow-900/50 text-yellow-400' :  // GK
-          value === 25 ? 'bg-blue-900/50 text-blue-400' :      // DEF
-          value === 26 ? 'bg-green-900/50 text-green-400' :    // MID
-          value === 27 ? 'bg-red-900/50 text-red-400' :        // FWD
-          'bg-gray-700 text-gray-300'
+          value === 24 ? 'bg-[var(--warning-muted)] text-[var(--warning)]' :  // GK
+          value === 25 ? 'bg-[var(--accent-muted)] text-[var(--accent)]' :      // DEF
+          value === 26 ? 'bg-[var(--success-muted)] text-[var(--success)]' :    // MID
+          value === 27 ? 'bg-[var(--danger-muted)] text-[var(--danger)]' :        // FWD
+          'bg-[var(--bg-tertiary)] text-[var(--text-secondary)]'
         }`}>
           {POSITION_NAMES[value] || '?'}
         </span>
@@ -268,26 +268,26 @@ const SquadRoster = ({ teamId }) => {
     
     // Highlight goals and assists
     if (column.key === 'goals' && value > 0) {
-      return <span className="font-semibold text-green-600">{value}</span>;
+      return <span className="font-semibold text-[var(--success)]">{value}</span>;
     }
     if (column.key === 'assists' && value > 0) {
-      return <span className="font-semibold text-blue-600">{value}</span>;
+      return <span className="font-semibold text-[var(--accent)]">{value}</span>;
     }
-    
+
     // Highlight cards
     if (column.key === 'yellowCards' && value > 0) {
-      return <span className="text-yellow-600">{value}</span>;
+      return <span className="text-[var(--warning)]">{value}</span>;
     }
     if (column.key === 'redCards' && value > 0) {
-      return <span className="font-semibold text-red-600">{value}</span>;
+      return <span className="font-semibold text-[var(--danger)]">{value}</span>;
     }
     if (column.key === 'yellowRedCards' && value > 0) {
-      return <span className="text-orange-600">{value}</span>;
+      return <span className="text-orange-500">{value}</span>;
     }
-    
+
     // Clean sheets (highlight for GKs)
     if (column.key === 'cleanSheets' && value > 0 && player.positionId === 24) {
-      return <span className="font-semibold text-green-600">{value}</span>;
+      return <span className="font-semibold text-[var(--success)]">{value}</span>;
     }
     
     // Default: show value or dash for 0
@@ -298,23 +298,23 @@ const SquadRoster = ({ teamId }) => {
   // RENDER
   // ============================================
   return (
-    <div className="bg-gray-800 rounded-lg shadow-md p-6">
+    <div className="glass rounded-lg shadow-md p-6">
       {/* Header with Season Selector */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
-        <h2 className="text-xl font-semibold text-gray-100 flex items-center gap-2">
+        <h2 className="text-xl font-semibold text-[var(--text-primary)] flex items-center gap-2 font-display">
           <AppIcon name="players" size="lg" /> Squad Roster
         </h2>
         
         <div className="flex flex-wrap items-center gap-4">
           {/* View Mode Toggle */}
           <div className="flex items-center space-x-2">
-            <span className="text-sm text-gray-400">View:</span>
+            <span className="text-sm text-[var(--text-muted)]">View:</span>
             <button
               onClick={() => setViewMode('compact')}
               className={`px-3 py-1 text-sm rounded-l-md border ${
                 viewMode === 'compact'
-                  ? 'bg-amber-600 text-white border-amber-600'
-                  : 'bg-gray-700 text-gray-300 border-gray-600 hover:bg-gray-600'
+                  ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
+                  : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--glass-border)] hover:bg-[var(--bg-tertiary)]'
               }`}
             >
               Compact
@@ -323,8 +323,8 @@ const SquadRoster = ({ teamId }) => {
               onClick={() => setViewMode('full')}
               className={`px-3 py-1 text-sm rounded-r-md border-t border-r border-b ${
                 viewMode === 'full'
-                  ? 'bg-amber-600 text-white border-amber-600'
-                  : 'bg-gray-700 text-gray-300 border-gray-600 hover:bg-gray-600'
+                  ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
+                  : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)] border-[var(--glass-border)] hover:bg-[var(--bg-tertiary)]'
               }`}
             >
               Full Stats
@@ -333,11 +333,11 @@ const SquadRoster = ({ teamId }) => {
 
           {/* Season Selector Dropdown */}
           <div className="flex items-center space-x-2">
-            <label className="text-sm text-gray-400">Season:</label>
+            <label className="text-sm text-[var(--text-muted)]">Season:</label>
             <select
               value={selectedSeasonId || ''}
               onChange={(e) => setSelectedSeasonId(parseInt(e.target.value))}
-              className="border border-gray-600 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-gray-700 text-gray-100 min-w-[200px]"
+              className="border border-[var(--glass-border)] rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] bg-[var(--bg-tertiary)] text-[var(--text-primary)] min-w-[200px]"
               disabled={seasons.length === 0}
             >
               {seasons.length === 0 ? (
@@ -361,14 +361,14 @@ const SquadRoster = ({ teamId }) => {
 
       {/* Loading State */}
       {loading && (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-[var(--text-muted)]">
           <div className="animate-pulse">Loading squad data...</div>
         </div>
       )}
 
       {/* Error State */}
       {error && (
-        <div className="bg-red-900/30 text-red-400 p-3 rounded-md text-sm">
+        <div className="bg-[var(--danger-muted)] text-[var(--danger)] p-3 rounded-md text-sm">
           {error}
         </div>
       )}
@@ -376,18 +376,18 @@ const SquadRoster = ({ teamId }) => {
       {/* Squad Table */}
       {!loading && !error && players.length > 0 && (
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-700">
+          <table className="min-w-full divide-y divide-[var(--glass-border)]">
             {/* Table Header */}
-            <thead className="bg-gray-700">
+            <thead className="table-header bg-[var(--bg-tertiary)]">
               <tr>
                 {columns.map((column) => (
                   <th
                     key={column.key}
                     scope="col"
                     title={column.title || column.label}
-                    className={`px-3 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider ${
-                      column.sortable ? 'cursor-pointer hover:bg-gray-600' : ''
-                    } ${column.sticky ? 'sticky left-0 bg-gray-700 z-10' : ''}`}
+                    className={`px-3 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider ${
+                      column.sortable ? 'cursor-pointer hover:bg-[var(--bg-tertiary)]' : ''
+                    } ${column.sticky ? 'sticky left-0 bg-[var(--bg-tertiary)] z-10' : ''}`}
                     onClick={() => column.sortable && handleSort(column.key)}
                   >
                     <div className="flex items-center">
@@ -400,17 +400,17 @@ const SquadRoster = ({ teamId }) => {
             </thead>
 
             {/* Table Body */}
-            <tbody className="bg-gray-800 divide-y divide-gray-700">
+            <tbody className="bg-[var(--bg-secondary)] divide-y divide-[var(--glass-border)]">
               {sortedPlayers.map((player, index) => (
                 <tr
                   key={player.playerId || index}
-                  className="hover:bg-gray-700 transition-colors"
+                  className="hover:bg-[var(--bg-tertiary)] transition-colors"
                 >
                   {columns.map((column) => (
                     <td
                       key={column.key}
-                      className={`px-3 py-3 whitespace-nowrap text-sm text-gray-300 ${
-                        column.sticky ? 'sticky left-0 bg-gray-800 z-10' : ''
+                      className={`px-3 py-3 whitespace-nowrap text-sm text-[var(--text-secondary)] ${
+                        column.sticky ? 'sticky left-0 bg-[var(--bg-secondary)] z-10' : ''
                       }`}
                     >
                       {renderCellValue(player, column)}
@@ -425,14 +425,14 @@ const SquadRoster = ({ teamId }) => {
 
       {/* No Players State */}
       {!loading && !error && players.length === 0 && (
-        <div className="text-center py-12 text-gray-400">
+        <div className="text-center py-12 text-[var(--text-muted)]">
           No squad data available for this season
         </div>
       )}
 
       {/* Footer Stats */}
       {!loading && !error && players.length > 0 && (
-        <div className="mt-4 pt-4 border-t border-gray-100 flex flex-wrap gap-4 text-sm text-gray-500">
+        <div className="mt-4 pt-4 border-t border-[var(--glass-border)] flex flex-wrap gap-4 text-sm text-[var(--text-muted)]">
           <span>
             <strong>{players.length}</strong> players
           </span>
@@ -448,7 +448,7 @@ const SquadRoster = ({ teamId }) => {
           <span>
             <strong>{players.filter(p => p.positionId === 27).length}</strong> Forwards
           </span>
-          <span className="ml-auto text-xs text-gray-400">
+          <span className="ml-auto text-xs text-[var(--text-muted)]">
             Click column headers to sort
           </span>
         </div>
