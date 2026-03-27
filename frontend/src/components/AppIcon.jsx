@@ -163,7 +163,7 @@ const SIZES = {
 // ============================================
 // These are applied when no custom className with text color is provided.
 // Uses Tailwind's dark: variant for automatic theme switching.
-const DEFAULT_COLOR = 'text-gray-600 dark:text-gray-300';
+const DEFAULT_COLOR = 'text-[var(--text-secondary)]';
 
 // ============================================
 // APP ICON COMPONENT
