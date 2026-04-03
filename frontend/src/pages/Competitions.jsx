@@ -112,8 +112,8 @@ const Competitions = () => {
     <div className="space-y-8">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-100">Competitions</h1>
-        <p className="text-gray-400 mt-1">
+        <h1 className="text-2xl font-bold text-[var(--text-primary)]" style={{ fontFamily: 'var(--font-display)' }}>Competitions</h1>
+        <p className="text-[var(--text-muted)] mt-1">
           View league tables and cup competition fixtures.
         </p>
       </div>
@@ -133,7 +133,7 @@ const Competitions = () => {
             {renderLogo(PREMIER_LEAGUE_ID, 'PL', 'text-purple-700')}
           </div>
           <div className="text-left">
-            <h3 className="text-lg font-bold text-white group-hover:text-white/90">
+            <h3 className="text-lg font-bold text-white group-hover:text-white/90" style={{ fontFamily: 'var(--font-display)' }}>
               Premier League
             </h3>
             <p className="text-purple-200 text-sm">League Table</p>
@@ -151,7 +151,7 @@ const Competitions = () => {
             {renderLogo(FA_CUP_ID, 'FA', 'text-red-700')}
           </div>
           <div className="text-left">
-            <h3 className="text-lg font-bold text-white group-hover:text-white/90">
+            <h3 className="text-lg font-bold text-white group-hover:text-white/90" style={{ fontFamily: 'var(--font-display)' }}>
               FA Cup
             </h3>
             <p className="text-red-200 text-sm">Fixtures by Round</p>
@@ -169,7 +169,7 @@ const Competitions = () => {
             {renderLogo(CARABAO_CUP_ID, 'CC', 'text-green-700')}
           </div>
           <div className="text-left">
-            <h3 className="text-lg font-bold text-white group-hover:text-white/90">
+            <h3 className="text-lg font-bold text-white group-hover:text-white/90" style={{ fontFamily: 'var(--font-display)' }}>
               Carabao Cup
             </h3>
             <p className="text-green-200 text-sm">Fixtures by Round</p>

@@ -127,13 +127,13 @@ const MARKET_ORDER = [
  */
 const RatingBadge = ({ rating }) => {
   const styles = {
-    high: 'bg-green-100 text-green-800 border-green-200',
-    good: 'bg-blue-900/30 text-blue-400 border-gray-600',
-    medium: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-    poor: 'bg-red-100 text-red-800 border-red-200',
+    high: 'bg-[var(--success-muted)] text-[var(--success)] border-[var(--glass-border)]',
+    good: 'bg-[var(--accent-muted)] text-[var(--accent)] border-[var(--glass-border)]',
+    medium: 'bg-[var(--warning-muted)] text-[var(--warning)] border-[var(--glass-border)]',
+    poor: 'bg-[var(--danger-muted)] text-[var(--danger)] border-[var(--glass-border)]',
   };
   
-  const style = styles[rating] || 'bg-gray-700 text-gray-100 border-gray-700';
+  const style = styles[rating] || 'bg-[var(--bg-tertiary)] text-[var(--text-primary)] border-[var(--glass-border)]';
   
   return (
     <span className={`px-2 py-0.5 text-xs font-medium rounded-full border ${style} capitalize`}>
@@ -147,12 +147,12 @@ const RatingBadge = ({ rating }) => {
  */
 const TrendArrow = ({ trend }) => {
   if (trend === 'up') {
-    return <span className="text-green-600 font-bold" title="Improving">↑</span>;
+    return <span className="text-[var(--success)] font-bold" title="Improving">↑</span>;
   }
   if (trend === 'down') {
-    return <span className="text-red-600 font-bold" title="Declining">↓</span>;
+    return <span className="text-[var(--danger)] font-bold" title="Declining">↓</span>;
   }
-  return <span className="text-gray-400 font-bold" title="Unchanged">→</span>;
+  return <span className="text-[var(--text-muted)] font-bold" title="Unchanged">→</span>;
 };
 
 /**
@@ -165,13 +165,13 @@ const DifferentialBadge = ({ differential, rating }) => {
   
   // Color based on the ACTUAL rating from SportsMonks (so they always match)
   const colorByRating = {
-    high: 'bg-green-100 text-green-700',
-    good: 'bg-blue-900/30 text-blue-400',
-    medium: 'bg-yellow-100 text-yellow-700',
-    poor: 'bg-red-100 text-red-700',
+    high: 'bg-[var(--success-muted)] text-[var(--success)]',
+    good: 'bg-[var(--accent-muted)] text-[var(--accent)]',
+    medium: 'bg-[var(--warning-muted)] text-[var(--warning)]',
+    poor: 'bg-[var(--danger-muted)] text-[var(--danger)]',
   };
   
-  const colorClass = colorByRating[rating] || 'bg-gray-700 text-gray-300';
+  const colorClass = colorByRating[rating] || 'bg-[var(--bg-tertiary)] text-[var(--text-muted)]';
   const formatted = roundedDifferential >= 0 ? `+${roundedDifferential.toFixed(1)}%` : `${roundedDifferential.toFixed(1)}%`;
   
   return (
@@ -190,15 +190,15 @@ const SortableHeader = ({ label, column, currentSort, currentDirection, onSort, 
   return (
     <th
       onClick={() => onSort(column)}
-      className={`px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider cursor-pointer hover:bg-gray-700 transition-colors select-none ${className}`}
+      className={`px-4 py-3 text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider cursor-pointer hover:bg-[var(--bg-tertiary)] transition-colors select-none ${className}`}
     >
       <div className="flex items-center justify-center gap-1">
         <span>{label}</span>
-        <span className="text-gray-400">
+        <span className="text-[var(--text-muted)]">
           {isActive ? (
-            <AppIcon name={currentDirection === 'desc' ? 'chevron-down' : 'chevron-up'} size="xs" className="text-amber-500" />
+            <AppIcon name={currentDirection === 'desc' ? 'chevron-down' : 'chevron-up'} size="xs" className="text-[var(--accent)]" />
           ) : (
-            <AppIcon name="chevron-down" size="xs" className="text-gray-500 opacity-30" />
+            <AppIcon name="chevron-down" size="xs" className="text-[var(--text-muted)] opacity-30" />
           )}
         </span>
       </div>
@@ -242,7 +242,7 @@ const CompetitionLogo = ({ competition, size = 'md', withBackground = false }) =
   
   if (withBackground) {
     return (
-      <div className={`${containerClass} bg-white rounded-full flex items-center justify-center flex-shrink-0 p-1`}>
+      <div className={`${containerClass} bg-[var(--bg-tertiary)] rounded-full flex items-center justify-center flex-shrink-0 p-1`}>
         {logoElement}
       </div>
     );
@@ -264,24 +264,24 @@ const AccordionItem = ({ title, children, defaultOpen = false }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);
   
   return (
-    <div className="border-b border-gray-600 last:border-b-0">
+    <div className="border-b border-[var(--glass-border)] last:border-b-0">
       {/* Clickable Header */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between py-3 px-1 text-left hover:bg-gray-700/50 transition-colors rounded"
+        className="w-full flex items-center justify-between py-3 px-1 text-left hover:bg-[var(--bg-tertiary)] transition-colors rounded"
       >
-        <span className="font-medium text-amber-400">{title}</span>
+        <span className="font-medium text-[var(--accent-hover)]">{title}</span>
         {/* Chevron that rotates when open */}
         <span
-          className={`text-amber-500 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          className={`text-[var(--accent)] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
         >
-          <AppIcon name="chevron-down" size="sm" className="text-amber-500" />
+          <AppIcon name="chevron-down" size="sm" className="text-[var(--accent)]" />
         </span>
       </button>
       
       {/* Collapsible Content - only renders when open */}
       {isOpen && (
-        <div className="pb-4 px-1 text-sm text-gray-300 space-y-2">
+        <div className="pb-4 px-1 text-sm text-[var(--text-secondary)] space-y-2">
           {children}
         </div>
       )}
@@ -295,13 +295,13 @@ const AccordionItem = ({ title, children, defaultOpen = false }) => {
 const EdgeBadge = ({ edge }) => {
   const edgePercent = Math.round(edge * 100);
   
-  let colorClass = 'bg-red-100 text-red-700';
+  let colorClass = 'bg-[var(--danger-muted)] text-[var(--danger)]';
   if (edgePercent >= 15) {
-    colorClass = 'bg-green-100 text-green-700';
+    colorClass = 'bg-[var(--success-muted)] text-[var(--success)]';
   } else if (edgePercent >= 10) {
-    colorClass = 'bg-blue-900/30 text-blue-400';
+    colorClass = 'bg-[var(--accent-muted)] text-[var(--accent)]';
   } else if (edgePercent >= 5) {
-    colorClass = 'bg-yellow-100 text-yellow-700';
+    colorClass = 'bg-[var(--warning-muted)] text-[var(--warning)]';
   }
   
   const formatted = edgePercent >= 0 ? `+${edgePercent}%` : `${edgePercent}%`;
@@ -581,11 +581,11 @@ const ModelPerformance = () => {
       {/* HEADER */}
       {/* ============================================ */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-100 mb-4">AI Prediction Model Performance</h1>
-        <p className="text-sm text-gray-400 font-semibold">
+        <h1 className="text-2xl font-bold text-[var(--text-primary)] mb-4" style={{ fontFamily: 'var(--font-display)' }}>AI Prediction Model Performance</h1>
+        <p className="text-sm text-[var(--text-muted)] font-semibold">
           See how accurate the AI predictions are for each competition and market.
         </p>
-        <p className="text-sm text-gray-400 mt-3 max-w-3xl">
+        <p className="text-sm text-[var(--text-muted)] mt-3 max-w-3xl">
           The performance of our AI Prediction Model is continuously monitored by tracking 
           historical outcomes and objective quality metrics over the last 100 matches.
         </p>
@@ -594,8 +594,8 @@ const ModelPerformance = () => {
       {/* ============================================ */}
       {/* COMPETITION SELECTOR */}
       {/* ============================================ */}
-      <div className="bg-gray-800 rounded-lg shadow-md p-4">
-        <label className="block text-sm font-medium text-gray-300 mb-2">
+      <div className="glass p-4">
+        <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
           Select Competition
         </label>
         <div className="flex flex-wrap gap-3">
@@ -611,7 +611,7 @@ const ModelPerformance = () => {
                   ${competition.hoverFrom} ${competition.hoverTo}
                   text-white shadow-md hover:shadow-lg
                   ${isSelected
-                    ? 'ring-2 ring-offset-2 ring-gray-400'
+                    ? 'ring-2 ring-offset-2 ring-[var(--glass-border)]'
                     : 'opacity-90 hover:opacity-100'
                   }`}
               >
@@ -630,13 +630,13 @@ const ModelPerformance = () => {
       {/* ============================================ */}
       {/* TAB BAR */}
       {/* ============================================ */}
-      <div className="flex gap-6 border-b border-gray-700">
+      <div className="flex gap-6 border-b border-[var(--glass-border)]">
         <button
           onClick={() => setActiveTab('overview')}
           className={`pb-2 text-sm font-medium transition-colors ${
             activeTab === 'overview'
-              ? 'text-amber-400 border-b-2 border-amber-400'
-              : 'text-gray-400 hover:text-gray-200'
+              ? 'text-[var(--accent-hover)] border-b-2 border-[var(--accent-hover)]'
+              : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
           }`}
         >
           Overview
@@ -645,8 +645,8 @@ const ModelPerformance = () => {
           onClick={() => setActiveTab('deepdive')}
           className={`pb-2 text-sm font-medium transition-colors ${
             activeTab === 'deepdive'
-              ? 'text-amber-400 border-b-2 border-amber-400'
-              : 'text-gray-400 hover:text-gray-200'
+              ? 'text-[var(--accent-hover)] border-b-2 border-[var(--accent-hover)]'
+              : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
           }`}
         >
           Deep Dive
@@ -657,7 +657,7 @@ const ModelPerformance = () => {
       {/* ERROR MESSAGE */}
       {/* ============================================ */}
       {error && (
-        <div className="bg-red-900/30 text-red-400 p-4 rounded-md">
+        <div className="bg-[var(--danger-muted)] text-[var(--danger)] p-4 rounded-md">
           {error}
         </div>
       )}
@@ -666,8 +666,8 @@ const ModelPerformance = () => {
       {/* LOADING STATE */}
       {/* ============================================ */}
       {loading && (
-        <div className="text-center py-12 text-gray-400">
-          <div className="inline-block w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mb-4" />
+        <div className="text-center py-12 text-[var(--text-muted)]">
+          <div className="inline-block w-8 h-8 border-4 border-[var(--accent)] border-t-transparent rounded-full animate-spin mb-4" />
           <p>Loading prediction model data...</p>
         </div>
       )}
@@ -678,33 +678,33 @@ const ModelPerformance = () => {
       {activeTab === 'overview' && !loading && !error && historicalLogLoss && modelLogLoss && ratingData && trendData && (
         <div className="space-y-4">
           {/* Intro text */}
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-[var(--text-muted)]">
             How well does the AI predict each betting market?
           </p>
 
           {/* Desktop: Table + Key side by side */}
           <div className="hidden md:flex gap-4">
             {/* Table */}
-            <div className="bg-gray-800 rounded-lg shadow-md overflow-hidden flex-1 min-w-0">
+            <div className="glass overflow-hidden flex-1 min-w-0">
               <table className="w-full">
-                <thead className="bg-gray-700 border-b border-gray-700">
+                <thead className="bg-[var(--bg-tertiary)] border-b border-[var(--glass-border)]">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">Market</th>
-                    <th className="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase tracking-wider">Diff.</th>
-                    <th className="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase tracking-wider">Rating</th>
-                    <th className="px-4 py-3 text-center text-xs font-semibold text-gray-400 uppercase tracking-wider">Trend</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Market</th>
+                    <th className="px-4 py-3 text-center text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Diff.</th>
+                    <th className="px-4 py-3 text-center text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Rating</th>
+                    <th className="px-4 py-3 text-center text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Trend</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200">
+                <tbody className="divide-y divide-[var(--glass-border)]">
                   {getSortedMarkets().map((marketKey) => {
                     const differential = calculateDifferential(marketKey);
                     const rating = ratingData?.[marketKey];
                     const trend = trendData?.[marketKey];
 
                     return (
-                      <tr key={marketKey} className="hover:bg-gray-700 transition-colors">
+                      <tr key={marketKey} className="hover:bg-[var(--bg-tertiary)] transition-colors">
                         <td className="px-4 py-3">
-                          <span className="font-medium text-gray-100 text-sm">
+                          <span className="font-medium text-[var(--text-primary)] text-sm">
                             {MARKET_LABELS[marketKey] || marketKey}
                           </span>
                         </td>
@@ -728,38 +728,38 @@ const ModelPerformance = () => {
 
             {/* Key */}
             <div className="w-64 flex-shrink-0">
-              <div className="bg-blue-900/30 border border-gray-600 rounded-lg p-4 space-y-4">
-                <h4 className="text-sm font-semibold text-amber-400">Key</h4>
+              <div className="bg-[var(--accent-muted)] border border-[var(--glass-border)] rounded-lg p-4 space-y-4">
+                <h4 className="text-sm font-semibold text-[var(--accent-hover)]">Key</h4>
                 <div>
-                  <p className="text-sm font-medium text-amber-400">Differential</p>
-                  <p className="text-xs text-gray-300 mt-1">
+                  <p className="text-sm font-medium text-[var(--accent-hover)]">Differential</p>
+                  <p className="text-xs text-[var(--text-secondary)] mt-1">
                     How much better the AI model is vs a historical average baseline, based on the last 100 matches.
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-amber-400">Rating</p>
-                  <p className="text-xs text-gray-300 mt-1">
+                  <p className="text-sm font-medium text-[var(--accent-hover)]">Rating</p>
+                  <p className="text-xs text-[var(--text-secondary)] mt-1">
                     Performance grade based on the differential.
                   </p>
-                  <div className="bg-gray-700 p-3 rounded mt-2">
-                    <ul className="list-none space-y-1 text-gray-300 text-xs">
-                      <li><span className="text-green-400 font-semibold">High</span> — 8% or more</li>
-                      <li><span className="text-blue-400 font-semibold">Good</span> — 5% to 8%</li>
-                      <li><span className="text-yellow-400 font-semibold">Medium</span> — 3% to 5%</li>
-                      <li><span className="text-red-400 font-semibold">Poor</span> — Under 3%</li>
+                  <div className="bg-[var(--bg-tertiary)] p-3 rounded mt-2">
+                    <ul className="list-none space-y-1 text-[var(--text-secondary)] text-xs">
+                      <li><span className="text-[var(--success)] font-semibold">High</span> — 8% or more</li>
+                      <li><span className="text-[var(--accent)] font-semibold">Good</span> — 5% to 8%</li>
+                      <li><span className="text-[var(--warning)] font-semibold">Medium</span> — 3% to 5%</li>
+                      <li><span className="text-[var(--danger)] font-semibold">Poor</span> — Under 3%</li>
                     </ul>
                   </div>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-amber-400">Trend</p>
-                  <p className="text-xs text-gray-300 mt-1">
+                  <p className="text-sm font-medium text-[var(--accent-hover)]">Trend</p>
+                  <p className="text-xs text-[var(--text-secondary)] mt-1">
                     Whether the model is improving, declining, or stable over the most recent 50 matches.
                   </p>
-                  <div className="bg-gray-700 p-3 rounded mt-2">
-                    <ul className="list-none space-y-1 text-gray-300 text-xs">
-                      <li><span className="text-green-400 font-bold text-base">↑</span> — Improving</li>
-                      <li><span className="text-red-400 font-bold text-base">↓</span> — Declining</li>
-                      <li><span className="text-gray-400 font-bold text-base">→</span> — Stable</li>
+                  <div className="bg-[var(--bg-tertiary)] p-3 rounded mt-2">
+                    <ul className="list-none space-y-1 text-[var(--text-secondary)] text-xs">
+                      <li><span className="text-[var(--success)] font-bold text-base">↑</span> — Improving</li>
+                      <li><span className="text-[var(--danger)] font-bold text-base">↓</span> — Declining</li>
+                      <li><span className="text-[var(--text-muted)] font-bold text-base">→</span> — Stable</li>
                     </ul>
                   </div>
                 </div>
@@ -768,8 +768,8 @@ const ModelPerformance = () => {
           </div>
 
           {/* Mobile Cards */}
-          <div className="md:hidden bg-gray-800 rounded-lg shadow-md overflow-hidden">
-            <div className="divide-y divide-gray-700">
+          <div className="md:hidden glass overflow-hidden">
+            <div className="divide-y divide-[var(--glass-border)]">
               {getSortedMarkets().map((marketKey) => {
                 const differential = calculateDifferential(marketKey);
                 const rating = ratingData?.[marketKey];
@@ -778,7 +778,7 @@ const ModelPerformance = () => {
                 return (
                   <div key={marketKey} className="p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-medium text-gray-100 text-sm">
+                      <span className="font-medium text-[var(--text-primary)] text-sm">
                         {MARKET_LABELS[marketKey] || marketKey}
                       </span>
                       <div className="flex items-center gap-2">
@@ -787,7 +787,7 @@ const ModelPerformance = () => {
                       </div>
                     </div>
                     <div className="text-sm">
-                      <span className="text-gray-500 text-xs">Differential: </span>
+                      <span className="text-[var(--text-muted)] text-xs">Differential: </span>
                       {differential !== null && rating && (
                         <DifferentialBadge differential={differential} rating={rating} />
                       )}
@@ -799,13 +799,13 @@ const ModelPerformance = () => {
           </div>
 
           {/* CTA to Deep Dive */}
-          <div className="bg-gray-800 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <p className="text-sm text-gray-400">
+          <div className="glass p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <p className="text-sm text-[var(--text-muted)]">
               Want the full statistical breakdown? Log loss, differentials, and formulas.
             </p>
             <button
               onClick={() => setActiveTab('deepdive')}
-              className="text-sm font-medium text-amber-400 hover:text-amber-300 transition-colors whitespace-nowrap"
+              className="btn btn-ghost text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors whitespace-nowrap"
             >
               View Deep Dive →
             </button>
@@ -817,9 +817,9 @@ const ModelPerformance = () => {
       {/* OVERVIEW — NO DATA STATE */}
       {/* ============================================ */}
       {activeTab === 'overview' && !loading && !error && (!historicalLogLoss || !modelLogLoss || !ratingData || !trendData) && (
-        <div className="text-center py-12 bg-gray-800 rounded-lg shadow-md">
-          <p className="text-gray-400 text-lg">No prediction data available</p>
-          <p className="text-gray-400 text-sm mt-1">
+        <div className="text-center py-12 glass">
+          <p className="text-[var(--text-muted)] text-lg">No prediction data available</p>
+          <p className="text-[var(--text-muted)] text-sm mt-1">
             Try selecting a different competition
           </p>
         </div>
@@ -830,16 +830,16 @@ const ModelPerformance = () => {
       {/* ============================================ */}
       {activeTab === 'deepdive' && !loading && !error && historicalLogLoss && modelLogLoss && (
         <>
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-[var(--text-muted)]">
           Full statistical breakdown — log loss, differentials, and accuracy across all markets.
         </p>
-        <div className="bg-gray-800 rounded-lg shadow-md overflow-hidden">
+        <div className="glass overflow-hidden">
           {/* Desktop Table - Hidden on mobile */}
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-700 border-b border-gray-700">
+              <thead className="bg-[var(--bg-tertiary)] border-b border-[var(--glass-border)]">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                     Market
                   </th>
                   <SortableHeader
@@ -892,7 +892,7 @@ const ModelPerformance = () => {
                   />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-[var(--glass-border)]">
                 {getSortedMarkets().map((marketKey) => {
                   const historical = historicalLogLoss[marketKey];
                   const model = modelLogLoss[marketKey];
@@ -902,19 +902,19 @@ const ModelPerformance = () => {
                   const trend = trendData?.[marketKey];
 
                   return (
-                    <tr key={marketKey} className="hover:bg-gray-700 transition-colors">
+                    <tr key={marketKey} className="hover:bg-[var(--bg-tertiary)] transition-colors">
                       <td className="px-4 py-4">
-                        <span className="font-medium text-gray-100">
+                        <span className="font-medium text-[var(--text-primary)]">
                           {MARKET_LABELS[marketKey] || marketKey}
                         </span>
                       </td>
                       <td className="px-4 py-4 text-center">
-                        <span className="text-sm text-gray-400 font-mono">
+                        <span className="text-sm text-[var(--text-muted)] font-mono">
                           {historical.toFixed(2)}
                         </span>
                       </td>
                       <td className="px-4 py-4 text-center">
-                        <span className="text-sm text-gray-100 font-mono font-semibold">
+                        <span className="text-sm text-[var(--text-primary)] font-mono font-semibold">
                           {model.toFixed(2)}
                         </span>
                       </td>
@@ -927,7 +927,7 @@ const ModelPerformance = () => {
                         {rating && <RatingBadge rating={rating} />}
                       </td>
                       <td className="px-4 py-4 text-center">
-                        <span className="text-sm font-semibold text-gray-300">
+                        <span className="text-sm font-semibold text-[var(--text-secondary)]">
                           {Math.round(accuracy * 100)}%
                         </span>
                       </td>
@@ -942,7 +942,7 @@ const ModelPerformance = () => {
           </div>
 
           {/* Mobile Cards - Hidden on desktop */}
-          <div className="md:hidden divide-y divide-gray-700">
+          <div className="md:hidden divide-y divide-[var(--glass-border)]">
             {getSortedMarkets().map((marketKey) => {
               const historical = historicalLogLoss[marketKey];
               const model = modelLogLoss[marketKey];
@@ -955,7 +955,7 @@ const ModelPerformance = () => {
                 <div key={marketKey} className="p-4 space-y-3">
                   {/* Market name with rating and trend */}
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-gray-100 text-sm">
+                    <span className="font-medium text-[var(--text-primary)] text-sm">
                       {MARKET_LABELS[marketKey] || marketKey}
                     </span>
                     <div className="flex items-center gap-2">
@@ -967,15 +967,15 @@ const ModelPerformance = () => {
                   {/* Metrics in 2x2 grid */}
                   <div className="grid grid-cols-2 gap-3 text-sm">
                     <div>
-                      <span className="text-gray-500 text-xs block">Historical LL</span>
-                      <span className="text-gray-400 font-mono">{historical.toFixed(2)}</span>
+                      <span className="text-[var(--text-muted)] text-xs block">Historical LL</span>
+                      <span className="text-[var(--text-muted)] font-mono">{historical.toFixed(2)}</span>
                     </div>
                     <div>
-                      <span className="text-gray-500 text-xs block">Model LL</span>
-                      <span className="text-gray-100 font-mono font-semibold">{model.toFixed(2)}</span>
+                      <span className="text-[var(--text-muted)] text-xs block">Model LL</span>
+                      <span className="text-[var(--text-primary)] font-mono font-semibold">{model.toFixed(2)}</span>
                     </div>
                     <div>
-                      <span className="text-gray-500 text-xs block">Differential</span>
+                      <span className="text-[var(--text-muted)] text-xs block">Differential</span>
                       <div className="mt-0.5">
                         {differential !== null && rating && (
                           <DifferentialBadge differential={differential} rating={rating} />
@@ -983,8 +983,8 @@ const ModelPerformance = () => {
                       </div>
                     </div>
                     <div>
-                      <span className="text-gray-500 text-xs block">Accuracy</span>
-                      <span className="font-semibold text-gray-300">{Math.round(accuracy * 100)}%</span>
+                      <span className="text-[var(--text-muted)] text-xs block">Accuracy</span>
+                      <span className="font-semibold text-[var(--text-secondary)]">{Math.round(accuracy * 100)}%</span>
                     </div>
                   </div>
                 </div>
@@ -999,14 +999,14 @@ const ModelPerformance = () => {
       {/* UNDERSTANDING AI PREDICTION MODEL PERFORMANCE */}
       {/* ============================================ */}
       {activeTab === 'deepdive' && !loading && !error && historicalLogLoss && modelLogLoss && (
-        <div className="bg-blue-900/30 border border-gray-600 rounded-lg p-4">
-          <h3 className="text-lg font-semibold text-amber-400 mb-4 flex items-center gap-2">
-            <AppIcon name="stats" size="lg" className="text-gray-400" />
+        <div className="bg-[var(--accent-muted)] border border-[var(--glass-border)] rounded-lg p-4">
+          <h3 className="text-lg font-semibold text-[var(--accent-hover)] mb-4 flex items-center gap-2" style={{ fontFamily: 'var(--font-display)' }}>
+            <AppIcon name="stats" size="lg" className="text-[var(--text-muted)]" />
             <span>Understanding AI Prediction Model Performance</span>
           </h3>
           
           {/* Intro paragraph */}
-          <div className="text-sm text-gray-300 space-y-3 mb-4">
+          <div className="text-sm text-[var(--text-secondary)] space-y-3 mb-4">
             <p>
               This section details how we evaluate the AI Prediction Model's performance.
             </p>
@@ -1015,7 +1015,7 @@ const ModelPerformance = () => {
               how it works alongside additional performance measures to assess how reliable, well‑calibrated, 
               and consistent the model is across different competitions and betting markets.
             </p>
-            <p className="text-amber-500 italic">
+            <p className="text-[var(--accent)] italic">
               Click any topic below to learn more.
             </p>
           </div>
@@ -1039,9 +1039,9 @@ const ModelPerformance = () => {
                 <li>It's the <strong>baseline</strong> we compare Model Log Loss against</li>
                 <li>Calculated over the <strong>last 100 matches</strong> in the competition</li>
               </ul>
-              <div className="bg-gray-700 p-3 rounded mt-3">
-                <p className="text-amber-400 font-semibold text-xs uppercase tracking-wider mb-1">League-Wide Historical Averages Explained</p>
-                <p className="text-gray-200 font-medium mb-2">Example: Match Result (1X2)</p>
+              <div className="bg-[var(--bg-tertiary)] p-3 rounded mt-3">
+                <p className="text-[var(--accent-hover)] font-semibold text-xs uppercase tracking-wider mb-1">League-Wide Historical Averages Explained</p>
+                <p className="text-[var(--text-primary)] font-medium mb-2">Example: Match Result (1X2)</p>
                 <p>
                   Take all matches played in the Premier League over recent seasons and count the outcomes — say 45% ended in a home win, 26% in a draw, and 29% in an away win.
                 </p>
@@ -1077,15 +1077,15 @@ const ModelPerformance = () => {
                 <li>SportsMonks assigns a <strong>rating</strong> based on the difference (Differential) between the Model Log Loss and the Historical Log Loss</li>
                 <li>Essentially SportsMonks is grading the model's actual performance versus the baseline</li>
               </ul>
-              <div className="bg-gray-700 p-3 rounded mt-2 w-fit">
-                <ul className="list-none space-y-1 text-gray-300">
-                  <li><span className="text-green-400 font-semibold">High</span> — 8% or more</li>
-                  <li><span className="text-blue-400 font-semibold">Good</span> — 5% to 8%</li>
-                  <li><span className="text-yellow-400 font-semibold">Medium</span> — 3% to 5%</li>
-                  <li><span className="text-red-400 font-semibold">Poor</span> — Under 3%</li>
+              <div className="bg-[var(--bg-tertiary)] p-3 rounded mt-2 w-fit">
+                <ul className="list-none space-y-1 text-[var(--text-secondary)]">
+                  <li><span className="text-[var(--success)] font-semibold">High</span> — 8% or more</li>
+                  <li><span className="text-[var(--accent)] font-semibold">Good</span> — 5% to 8%</li>
+                  <li><span className="text-[var(--warning)] font-semibold">Medium</span> — 3% to 5%</li>
+                  <li><span className="text-[var(--danger)] font-semibold">Poor</span> — Under 3%</li>
                 </ul>
               </div>
-              <p className="bg-blue-900/30 p-2 rounded mt-2">
+              <p className="bg-[var(--accent-muted)] p-2 rounded mt-2">
                 <strong>Note:</strong> A Medium rating doesn't mean the model is performing poorly, it 
                 simply means the model's prediction accuracy is only slightly better than the baseline
               </p>
@@ -1104,14 +1104,14 @@ const ModelPerformance = () => {
               <p>
                 The trend shows whether the model's performance is <strong>improving, declining, or stable</strong> over the most recent 50 matches
               </p>
-              <div className="bg-gray-700 p-3 rounded mt-2 w-fit">
-                <ul className="list-none space-y-1 text-gray-300">
-                  <li><span className="text-green-400 font-bold text-xl">↑</span> — Improving</li>
-                  <li><span className="text-red-400 font-bold text-xl">↓</span> — Declining</li>
-                  <li><span className="text-gray-400 font-bold text-xl">→</span> — Stable</li>
+              <div className="bg-[var(--bg-tertiary)] p-3 rounded mt-2 w-fit">
+                <ul className="list-none space-y-1 text-[var(--text-secondary)]">
+                  <li><span className="text-[var(--success)] font-bold text-xl">↑</span> — Improving</li>
+                  <li><span className="text-[var(--danger)] font-bold text-xl">↓</span> — Declining</li>
+                  <li><span className="text-[var(--text-muted)] font-bold text-xl">→</span> — Stable</li>
                 </ul>
               </div>
-              <p className="bg-blue-900/30 p-2 rounded mt-2">
+              <p className="bg-[var(--accent-muted)] p-2 rounded mt-2">
                 <strong>Note:</strong> An upward trend suggests the model is adapting well to 
                 current conditions; a downward trend might indicate changing patterns the model hasn't 
                 caught up with yet
@@ -1121,20 +1121,20 @@ const ModelPerformance = () => {
           </div>
           
           {/* Putting It All Together - Standalone callout box */}
-          <div className="bg-amber-900/30 border border-amber-700 rounded-lg p-4 mt-4">
-            <h4 className="font-semibold text-amber-400 mb-3 flex items-center gap-2">
-              <AppIcon name="lightbulb" size="md" className="text-gray-400" />
+          <div className="bg-[var(--warning-muted)] border border-[var(--warning)] rounded-lg p-4 mt-4">
+            <h4 className="font-semibold text-[var(--accent-hover)] mb-3 flex items-center gap-2" style={{ fontFamily: 'var(--font-display)' }}>
+              <AppIcon name="lightbulb" size="md" className="text-[var(--text-muted)]" />
               <span>Putting It All Together</span>
             </h4>
-            <ul className="list-disc list-inside space-y-2 ml-1 text-sm text-gray-200">
-              <li><strong className="text-gray-100">Rating</strong> gives you a quick-glance assessment of model quality for each market — start here to identify the strongest predictions</li>
-              <li><strong className="text-gray-100">Differential</strong> shows the actual percentage improvement — useful when comparing markets with the same rating</li>
-              <li><strong className="text-gray-100">Accuracy</strong> is easy to understand (% correct), but remember: a model can have high accuracy and still be poorly calibrated</li>
-              <li><strong className="text-gray-100">Trend</strong> tells you if the model is improving or declining — a "High" rating with a declining trend may warrant caution</li>
+            <ul className="list-disc list-inside space-y-2 ml-1 text-sm text-[var(--text-primary)]">
+              <li><strong className="text-[var(--text-primary)]">Rating</strong> gives you a quick-glance assessment of model quality for each market — start here to identify the strongest predictions</li>
+              <li><strong className="text-[var(--text-primary)]">Differential</strong> shows the actual percentage improvement — useful when comparing markets with the same rating</li>
+              <li><strong className="text-[var(--text-primary)]">Accuracy</strong> is easy to understand (% correct), but remember: a model can have high accuracy and still be poorly calibrated</li>
+              <li><strong className="text-[var(--text-primary)]">Trend</strong> tells you if the model is improving or declining — a "High" rating with a declining trend may warrant caution</li>
             </ul>
-            <div className="bg-gray-800 p-3 rounded mt-3">
-              <p className="text-sm text-gray-300">
-                <strong>In practice:</strong> Focus on markets with <span className="text-green-400 font-semibold">High</span> or <span className="text-amber-400 font-semibold">Good</span> ratings
+            <div className="bg-[var(--bg-secondary)] p-3 rounded mt-3">
+              <p className="text-sm text-[var(--text-secondary)]">
+                <strong>In practice:</strong> Focus on markets with <span className="text-[var(--success)] font-semibold">High</span> or <span className="text-[var(--accent-hover)] font-semibold">Good</span> ratings
                 and stable or improving trends for the most reliable predictions.
               </p>
             </div>
@@ -1146,119 +1146,119 @@ const ModelPerformance = () => {
       {/* TECHNICAL DEEP DIVE (For the nerds!) */}
       {/* ============================================ */}
       {activeTab === 'deepdive' && !loading && !error && historicalLogLoss && modelLogLoss && (
-        <div className="bg-gray-900 text-gray-100 rounded-lg p-6">
-          <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-            <AppIcon name="microscope" size="lg" className="text-gray-400" />
+        <div className="glass p-6 text-[var(--text-primary)]">
+          <h3 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ fontFamily: 'var(--font-display)' }}>
+            <AppIcon name="microscope" size="lg" className="text-[var(--text-muted)]" />
             <span>Technical Deep Dive</span>
           </h3>
-          <p className="text-gray-400 text-sm mb-6">
+          <p className="text-[var(--text-muted)] text-sm mb-6">
             For those who want the full statistical picture. Here's the math and theory behind the metrics.
           </p>
           
           {/* Log Loss Formula */}
           <div className="mb-6">
-            <h4 className="text-lg font-semibold text-blue-400 mb-2">Log Loss (Cross-Entropy Loss)</h4>
-            <div className="bg-gray-800 p-4 rounded-lg font-mono text-sm mb-3 overflow-x-auto">
-              <p className="text-yellow-300 whitespace-nowrap">Log Loss = -1/N × Σ [y × log(p) + (1-y) × log(1-p)]</p>
-              <p className="text-gray-400 mt-2">Where:</p>
-              <ul className="text-gray-400 ml-4 space-y-1">
+            <h4 className="text-lg font-semibold text-[var(--accent)] mb-2">Log Loss (Cross-Entropy Loss)</h4>
+            <div className="bg-[var(--bg-secondary)] p-4 rounded-lg font-mono text-sm mb-3 overflow-x-auto">
+              <p className="text-[var(--warning)] whitespace-nowrap">Log Loss = -1/N × Σ [y × log(p) + (1-y) × log(1-p)]</p>
+              <p className="text-[var(--text-muted)] mt-2">Where:</p>
+              <ul className="text-[var(--text-muted)] ml-4 space-y-1">
                 <li>N = number of predictions</li>
                 <li>y = actual outcome (1 if event occurred, 0 if not)</li>
                 <li>p = predicted probability of the event</li>
               </ul>
             </div>
-            <p className="text-gray-300 text-sm">
-              Log Loss quantifies the <strong className="text-white">distance</strong> between predicted probability distributions and actual outcomes. Unlike accuracy (which only cares about right/wrong), log loss penalizes predictions based on how far off the probability was.
+            <p className="text-[var(--text-secondary)] text-sm">
+              Log Loss quantifies the <strong className="text-[var(--text-primary)]">distance</strong> between predicted probability distributions and actual outcomes. Unlike accuracy (which only cares about right/wrong), log loss penalizes predictions based on how far off the probability was.
             </p>
-            <p className="text-gray-300 text-sm mt-2">
+            <p className="text-[var(--text-secondary)] text-sm mt-2">
               A prediction of 0.99 for an event that doesn't happen incurs a much larger penalty than 
-              a prediction of 0.51 for the same wrong outcome. This makes log loss ideal for evaluating <strong className="text-white">calibration</strong> — whether a model's confidence levels are trustworthy.
+              a prediction of 0.51 for the same wrong outcome. This makes log loss ideal for evaluating <strong className="text-[var(--text-primary)]">calibration</strong> — whether a model's confidence levels are trustworthy.
             </p>
           </div>
           
           {/* Why Negative Values */}
           <div className="mb-6">
-            <h4 className="text-lg font-semibold text-blue-400 mb-2">Why Are the Values Negative?</h4>
-            <p className="text-gray-300 text-sm">
+            <h4 className="text-lg font-semibold text-[var(--accent)] mb-2">Why Are the Values Negative?</h4>
+            <p className="text-[var(--text-secondary)] text-sm">
               The logarithm of any probability (0 &lt; p &lt; 1) is always negative. For example:
             </p>
-            <div className="bg-gray-800 p-3 rounded-lg font-mono text-sm my-2">
+            <div className="bg-[var(--bg-secondary)] p-3 rounded-lg font-mono text-sm my-2">
               <p>log(0.5) = -0.693</p>
               <p>log(0.8) = -0.223</p>
               <p>log(0.99) = -0.010</p>
             </div>
-            <p className="text-gray-300 text-sm">
-              When we sum these and multiply by -1/N, we get a negative value. <strong className="text-white">Less negative = better</strong> because it means higher probabilities were assigned to correct outcomes.
+            <p className="text-[var(--text-secondary)] text-sm">
+              When we sum these and multiply by -1/N, we get a negative value. <strong className="text-[var(--text-primary)]">Less negative = better</strong> because it means higher probabilities were assigned to correct outcomes.
             </p>
           </div>
           
           {/* Historical Log Loss Calculation */}
           <div className="mb-6">
-            <h4 className="text-lg font-semibold text-blue-400 mb-2">Historical Log Loss Calculation</h4>
-            <p className="text-gray-300 text-sm mb-2">
-              The historical log loss represents a <strong className="text-white">naive baseline</strong> using only league-wide frequencies. For a 1X2 market:
+            <h4 className="text-lg font-semibold text-[var(--accent)] mb-2">Historical Log Loss Calculation</h4>
+            <p className="text-[var(--text-secondary)] text-sm mb-2">
+              The historical log loss represents a <strong className="text-[var(--text-primary)]">naive baseline</strong> using only league-wide frequencies. For a 1X2 market:
             </p>
-            <div className="bg-gray-800 p-4 rounded-lg font-mono text-sm mb-3">
-              <p className="text-gray-400">// Example: Premier League historical frequencies</p>
+            <div className="bg-[var(--bg-secondary)] p-4 rounded-lg font-mono text-sm mb-3">
+              <p className="text-[var(--text-muted)]">// Example: Premier League historical frequencies</p>
               <p>P(Home Win) ≈ 0.45</p>
               <p>P(Draw) ≈ 0.26</p>
               <p>P(Away Win) ≈ 0.29</p>
-              <p className="text-gray-400 mt-2">// Baseline predicts these same probabilities for EVERY match</p>
+              <p className="text-[var(--text-muted)] mt-2">// Baseline predicts these same probabilities for EVERY match</p>
             </div>
-            <p className="text-gray-300 text-sm">
+            <p className="text-[var(--text-secondary)] text-sm">
               This baseline ignores all context — team form, home/away records, injuries, head-to-head. If the AI model can't beat this baseline, it's not adding value.
             </p>
           </div>
           
           {/* Differential Formula */}
           <div className="mb-6">
-            <h4 className="text-lg font-semibold text-blue-400 mb-2">Differential Percentage</h4>
-            <div className="bg-gray-800 p-4 rounded-lg font-mono text-sm mb-3 overflow-x-auto">
-              <p className="text-yellow-300 whitespace-nowrap">Differential % = (|Historical LL| - |Model LL|) / |Historical LL| × 100</p>
-              <p className="text-gray-400 mt-2">Example:</p>
-              <p className="text-gray-400">Historical LL = -0.65</p>
-              <p className="text-gray-400">Model LL = -0.60</p>
-              <p className="text-green-400">Differential = (0.65 - 0.60) / 0.65 × 100 = +7.7%</p>
+            <h4 className="text-lg font-semibold text-[var(--accent)] mb-2">Differential Percentage</h4>
+            <div className="bg-[var(--bg-secondary)] p-4 rounded-lg font-mono text-sm mb-3 overflow-x-auto">
+              <p className="text-[var(--warning)] whitespace-nowrap">Differential % = (|Historical LL| - |Model LL|) / |Historical LL| × 100</p>
+              <p className="text-[var(--text-muted)] mt-2">Example:</p>
+              <p className="text-[var(--text-muted)]">Historical LL = -0.65</p>
+              <p className="text-[var(--text-muted)]">Model LL = -0.60</p>
+              <p className="text-[var(--success)]">Differential = (0.65 - 0.60) / 0.65 × 100 = +7.7%</p>
             </div>
-            <p className="text-gray-300 text-sm">
+            <p className="text-[var(--text-secondary)] text-sm">
               We use absolute values because both numbers are negative. A positive differential means the model's log loss is closer to zero (better) than the historical baseline. A negative differential means the model is underperforming the baseline.
             </p>
           </div>
           
           {/* Rating Thresholds */}
           <div className="mb-6">
-            <h4 className="text-lg font-semibold text-blue-400 mb-2">Rating Threshold Breakdown</h4>
-            <p className="text-gray-300 text-sm mb-2">
+            <h4 className="text-lg font-semibold text-[var(--accent)] mb-2">Rating Threshold Breakdown</h4>
+            <p className="text-[var(--text-secondary)] text-sm mb-2">
               SportsMonks assigns ratings based on how much the model's log loss improves over the historical baseline. These thresholds reflect how difficult it is to consistently beat the baseline:
             </p>
             {/* Desktop table */}
-            <div className="hidden md:block bg-gray-800 p-4 rounded-lg text-sm">
+            <div className="hidden md:block bg-[var(--bg-secondary)] p-4 rounded-lg text-sm">
               <table className="w-full">
                 <thead>
-                  <tr className="text-gray-400 border-b border-gray-700">
+                  <tr className="text-[var(--text-muted)] border-b border-[var(--glass-border)]">
                     <th className="text-left py-2">Rating</th>
                     <th className="text-left py-2">Differential</th>
                     <th className="text-left py-2">Interpretation</th>
                   </tr>
                 </thead>
-                <tbody className="text-gray-300">
-                  <tr className="border-b border-gray-800">
-                    <td className="py-2 text-green-400 font-semibold">High</td>
+                <tbody className="text-[var(--text-secondary)]">
+                  <tr className="border-b border-[var(--glass-border)]">
+                    <td className="py-2 text-[var(--success)] font-semibold">High</td>
                     <td className="py-2">≥ 8%</td>
                     <td className="py-2">Excellent predictive edge; model adds significant value</td>
                   </tr>
-                  <tr className="border-b border-gray-800">
-                    <td className="py-2 text-blue-400 font-semibold">Good</td>
+                  <tr className="border-b border-[var(--glass-border)]">
+                    <td className="py-2 text-[var(--accent)] font-semibold">Good</td>
                     <td className="py-2">5% – 8%</td>
                     <td className="py-2">Solid performance; meaningful improvement over baseline</td>
                   </tr>
-                  <tr className="border-b border-gray-800">
-                    <td className="py-2 text-yellow-400 font-semibold">Medium</td>
+                  <tr className="border-b border-[var(--glass-border)]">
+                    <td className="py-2 text-[var(--warning)] font-semibold">Medium</td>
                     <td className="py-2">3% – 5%</td>
                     <td className="py-2">Modest edge; model helps but baseline is competitive</td>
                   </tr>
                   <tr>
-                    <td className="py-2 text-red-400 font-semibold">Poor</td>
+                    <td className="py-2 text-[var(--danger)] font-semibold">Poor</td>
                     <td className="py-2">&lt; 3%</td>
                     <td className="py-2">Minimal advantage; consider relying on other factors</td>
                   </tr>
@@ -1267,55 +1267,55 @@ const ModelPerformance = () => {
             </div>
 
             {/* Mobile cards */}
-            <div className="md:hidden bg-gray-800 p-3 rounded-lg text-sm space-y-3">
-              <div className="border-b border-gray-700 pb-2">
-                <span className="text-green-400 font-semibold">High</span>
-                <span className="text-gray-400 ml-2">≥ 8%</span>
-                <p className="text-gray-300 text-xs mt-0.5">Excellent predictive edge; model adds significant value</p>
+            <div className="md:hidden bg-[var(--bg-secondary)] p-3 rounded-lg text-sm space-y-3">
+              <div className="border-b border-[var(--glass-border)] pb-2">
+                <span className="text-[var(--success)] font-semibold">High</span>
+                <span className="text-[var(--text-muted)] ml-2">≥ 8%</span>
+                <p className="text-[var(--text-secondary)] text-xs mt-0.5">Excellent predictive edge; model adds significant value</p>
               </div>
-              <div className="border-b border-gray-700 pb-2">
-                <span className="text-blue-400 font-semibold">Good</span>
-                <span className="text-gray-400 ml-2">5% – 8%</span>
-                <p className="text-gray-300 text-xs mt-0.5">Solid performance; meaningful improvement over baseline</p>
+              <div className="border-b border-[var(--glass-border)] pb-2">
+                <span className="text-[var(--accent)] font-semibold">Good</span>
+                <span className="text-[var(--text-muted)] ml-2">5% – 8%</span>
+                <p className="text-[var(--text-secondary)] text-xs mt-0.5">Solid performance; meaningful improvement over baseline</p>
               </div>
-              <div className="border-b border-gray-700 pb-2">
-                <span className="text-yellow-400 font-semibold">Medium</span>
-                <span className="text-gray-400 ml-2">3% – 5%</span>
-                <p className="text-gray-300 text-xs mt-0.5">Modest edge; model helps but baseline is competitive</p>
+              <div className="border-b border-[var(--glass-border)] pb-2">
+                <span className="text-[var(--warning)] font-semibold">Medium</span>
+                <span className="text-[var(--text-muted)] ml-2">3% – 5%</span>
+                <p className="text-[var(--text-secondary)] text-xs mt-0.5">Modest edge; model helps but baseline is competitive</p>
               </div>
               <div>
-                <span className="text-red-400 font-semibold">Poor</span>
-                <span className="text-gray-400 ml-2">&lt; 3%</span>
-                <p className="text-gray-300 text-xs mt-0.5">Minimal advantage; consider relying on other factors</p>
+                <span className="text-[var(--danger)] font-semibold">Poor</span>
+                <span className="text-[var(--text-muted)] ml-2">&lt; 3%</span>
+                <p className="text-[var(--text-secondary)] text-xs mt-0.5">Minimal advantage; consider relying on other factors</p>
               </div>
             </div>
           </div>
           
           {/* Why Log Loss Over Accuracy */}
           <div className="mb-6">
-            <h4 className="text-lg font-semibold text-blue-400 mb-2">Why Log Loss Instead of Just Accuracy?</h4>
-            <p className="text-gray-300 text-sm mb-2">
+            <h4 className="text-lg font-semibold text-[var(--accent)] mb-2">Why Log Loss Instead of Just Accuracy?</h4>
+            <p className="text-[var(--text-secondary)] text-sm mb-2">
               Consider two models predicting 100 coin flips:
             </p>
-            <div className="bg-gray-800 p-4 rounded-lg text-sm mb-3 space-y-2">
-              <p className="text-gray-400"><strong className="text-white">Model A:</strong> Always predicts 51% heads</p>
-              <p className="text-gray-400"><strong className="text-white">Model B:</strong> Predicts 90% heads when confident, 10% when not</p>
-              <p className="text-gray-400 pt-1">Both might achieve ~50% accuracy on a fair coin, but:</p>
-              <p className="text-green-400">Model A: Lower log loss (well-calibrated uncertainty)</p>
-              <p className="text-red-400">Model B: Higher log loss (overconfident and wrong)</p>
+            <div className="bg-[var(--bg-secondary)] p-4 rounded-lg text-sm mb-3 space-y-2">
+              <p className="text-[var(--text-muted)]"><strong className="text-[var(--text-primary)]">Model A:</strong> Always predicts 51% heads</p>
+              <p className="text-[var(--text-muted)]"><strong className="text-[var(--text-primary)]">Model B:</strong> Predicts 90% heads when confident, 10% when not</p>
+              <p className="text-[var(--text-muted)] pt-1">Both might achieve ~50% accuracy on a fair coin, but:</p>
+              <p className="text-[var(--success)]">Model A: Lower log loss (well-calibrated uncertainty)</p>
+              <p className="text-[var(--danger)]">Model B: Higher log loss (overconfident and wrong)</p>
             </div>
-            <p className="text-gray-300 text-sm">
+            <p className="text-[var(--text-secondary)] text-sm">
               For betting, calibration matters enormously. A model that says "60% confident" should be right about 60% of the time at that confidence level. Log loss captures this; raw accuracy doesn't.
             </p>
           </div>
           
           {/* Trend Calculation */}
           <div>
-            <h4 className="text-lg font-semibold text-blue-400 mb-2">Trend Calculation</h4>
-            <p className="text-gray-300 text-sm">
-              The trend compares the model's log loss over the <strong className="text-white">most recent 50 matches</strong> against the prior period. If the recent log loss is meaningfully lower (better), the trend is <span className="text-green-400">↑ Up</span>. If higher (worse), it's <span className="text-red-400">↓ Down</span>. If within a small threshold, it's <span className="text-gray-400">→ Stable</span>.
+            <h4 className="text-lg font-semibold text-[var(--accent)] mb-2">Trend Calculation</h4>
+            <p className="text-[var(--text-secondary)] text-sm">
+              The trend compares the model's log loss over the <strong className="text-[var(--text-primary)]">most recent 50 matches</strong> against the prior period. If the recent log loss is meaningfully lower (better), the trend is <span className="text-[var(--success)]">↑ Up</span>. If higher (worse), it's <span className="text-[var(--danger)]">↓ Down</span>. If within a small threshold, it's <span className="text-[var(--text-muted)]">→ Stable</span>.
             </p>
-            <p className="text-gray-300 text-sm mt-2">
+            <p className="text-[var(--text-secondary)] text-sm mt-2">
               This helps identify whether the model is adapting to current league conditions or if patterns are shifting in ways the model hasn't captured yet.
             </p>
           </div>
@@ -1327,12 +1327,12 @@ const ModelPerformance = () => {
       {/* ADDITIONAL ANALYSIS (Random & Edge) */}
       {/* ============================================ */}
       {activeTab === 'deepdive' && !loading && !error && accuracyData && (
-        <div className="bg-gray-700 border border-gray-700 rounded-lg p-4">
-          <h3 className="text-lg font-semibold text-gray-100 mb-4 flex items-center gap-2">
-            <AppIcon name="target" size="lg" className="text-gray-400" />
+        <div className="glass p-4">
+          <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-4 flex items-center gap-2" style={{ fontFamily: 'var(--font-display)' }}>
+            <AppIcon name="target" size="lg" className="text-[var(--text-muted)]" />
             <span>Additional Analysis: Edge vs Random Chance</span>
           </h3>
-          <div className="text-sm text-gray-400 mb-4 space-y-2">
+          <div className="text-sm text-[var(--text-muted)] mb-4 space-y-2">
             <p>
               This section compares the model's accuracy against pure random guessing.
             </p>
@@ -1355,8 +1355,8 @@ const ModelPerformance = () => {
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-600">
-                  <th className="text-left py-2 pr-4 text-gray-300 font-semibold">Market</th>
+                <tr className="border-b border-[var(--glass-border)]">
+                  <th className="text-left py-2 pr-4 text-[var(--text-secondary)] font-semibold">Market</th>
                   <SortableHeader
                     label="Accuracy"
                     column="edgeAccuracy"
@@ -1383,7 +1383,7 @@ const ModelPerformance = () => {
                   />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-[var(--glass-border)]">
                 {getSortedEdgeMarkets().map((marketKey) => {
                   const accuracy = accuracyData[marketKey];
                   if (accuracy === undefined) return null;
@@ -1392,14 +1392,14 @@ const ModelPerformance = () => {
                   const edge = calculateEdge(marketKey, accuracy);
 
                   return (
-                    <tr key={marketKey} className="hover:bg-gray-700">
-                      <td className="py-2 pr-4 text-gray-100">
+                    <tr key={marketKey} className="hover:bg-[var(--bg-tertiary)]">
+                      <td className="py-2 pr-4 text-[var(--text-primary)]">
                         {MARKET_LABELS[marketKey] || marketKey}
                       </td>
-                      <td className="py-2 px-4 text-center font-semibold text-gray-300">
+                      <td className="py-2 px-4 text-center font-semibold text-[var(--text-secondary)]">
                         {Math.round(accuracy * 100)}%
                       </td>
-                      <td className="py-2 px-4 text-center text-gray-400">
+                      <td className="py-2 px-4 text-center text-[var(--text-muted)]">
                         {Math.round(randomChance * 100)}%
                       </td>
                       <td className="py-2 pl-4 text-center">
@@ -1413,7 +1413,7 @@ const ModelPerformance = () => {
           </div>
 
           {/* Mobile Cards - Hidden on desktop */}
-          <div className="md:hidden divide-y divide-gray-600">
+          <div className="md:hidden divide-y divide-[var(--glass-border)]">
             {getSortedEdgeMarkets().map((marketKey) => {
               const accuracy = accuracyData[marketKey];
               if (accuracy === undefined) return null;
@@ -1424,19 +1424,19 @@ const ModelPerformance = () => {
               return (
                 <div key={marketKey} className="py-3 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-gray-100">
+                    <span className="text-sm font-medium text-[var(--text-primary)]">
                       {MARKET_LABELS[marketKey] || marketKey}
                     </span>
                     <EdgeBadge edge={edge} />
                   </div>
                   <div className="flex gap-6 text-sm">
                     <div>
-                      <span className="text-gray-500 text-xs block">Accuracy</span>
-                      <span className="font-semibold text-gray-300">{Math.round(accuracy * 100)}%</span>
+                      <span className="text-[var(--text-muted)] text-xs block">Accuracy</span>
+                      <span className="font-semibold text-[var(--text-secondary)]">{Math.round(accuracy * 100)}%</span>
                     </div>
                     <div>
-                      <span className="text-gray-500 text-xs block">Random</span>
-                      <span className="text-gray-400">{Math.round(randomChance * 100)}%</span>
+                      <span className="text-[var(--text-muted)] text-xs block">Random</span>
+                      <span className="text-[var(--text-muted)]">{Math.round(randomChance * 100)}%</span>
                     </div>
                   </div>
                 </div>
@@ -1450,9 +1450,9 @@ const ModelPerformance = () => {
       {/* NO DATA STATE (DEEP DIVE) */}
       {/* ============================================ */}
       {activeTab === 'deepdive' && !loading && !error && !historicalLogLoss && (
-        <div className="text-center py-12 bg-gray-800 rounded-lg shadow-md">
-          <p className="text-gray-400 text-lg">No prediction data available</p>
-          <p className="text-gray-400 text-sm mt-1">
+        <div className="text-center py-12 glass">
+          <p className="text-[var(--text-muted)] text-lg">No prediction data available</p>
+          <p className="text-[var(--text-muted)] text-sm mt-1">
             Try selecting a different competition
           </p>
         </div>

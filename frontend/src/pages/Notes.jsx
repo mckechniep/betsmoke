@@ -15,6 +15,7 @@ import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import { useAuth } from '../context/AuthContext';
 import { notesApi, dataApi } from '../api/client';
 import AppIcon from '../components/AppIcon';
+import { formatDate as formatDateUtil } from '../utils/formatters';
 
 // ============================================
 // CONSTANTS
@@ -40,17 +41,11 @@ const getContextIconName = (contextType) => {
 };
 
 // ============================================
-// HELPER: Format date
+// HELPER: Format date (uses centralized formatters)
 // ============================================
-const formatDate = (dateString) => {
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit'
-  });
-};
+// Note: formatDateUtil is imported from utils/formatters.
+// Wrapper used in component to inject user preferences.
+// See formatNoteDate() inside NotesPage component below.
 
 // ============================================
 // TEAM SEARCH INPUT COMPONENT
@@ -124,32 +119,32 @@ const TeamSearchInput = ({ onSelect, placeholder = 'Search for a team...' }) => 
         onFocus={() => results.length > 0 && setShowDropdown(true)}
         onBlur={handleBlur}
         placeholder={placeholder}
-        className="w-full px-2 py-1 text-xs border border-gray-600 rounded focus:outline-none focus:ring-1 focus:ring-amber-500"
+        className="input px-2 py-1 text-xs"
         autoFocus
       />
-      
+
       {/* Loading indicator */}
       {isLoading && (
         <div className="absolute right-2 top-1/2 -translate-y-1/2">
-          <div className="w-3 h-3 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-3 h-3 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
         </div>
       )}
-      
+
       {/* Dropdown results */}
       {showDropdown && results.length > 0 && (
-        <div className="absolute z-50 w-full mt-1 bg-gray-800 border border-gray-600 rounded-md shadow-lg max-h-48 overflow-y-auto">
+        <div className="absolute z-50 w-full mt-1 bg-[var(--bg-secondary)] border border-[var(--glass-border)] rounded-md shadow-lg max-h-48 overflow-y-auto">
           {results.map((team) => (
             <button
               key={team.id}
               type="button"
               onClick={() => handleSelect(team)}
-              className="w-full px-3 py-2 text-left text-xs hover:bg-gray-700 flex items-center gap-2"
+              className="w-full px-3 py-2 text-left text-xs hover:bg-[var(--bg-tertiary)] flex items-center gap-2"
             >
               {/* Team logo if available */}
               {team.image_path && (
-                <img 
-                  src={team.image_path} 
-                  alt="" 
+                <img
+                  src={team.image_path}
+                  alt=""
                   className="w-5 h-5 object-contain"
                   onError={(e) => e.target.style.display = 'none'}
                 />
@@ -159,17 +154,17 @@ const TeamSearchInput = ({ onSelect, placeholder = 'Search for a team...' }) => 
           ))}
         </div>
       )}
-      
+
       {/* No results message */}
       {showDropdown && query.length >= 2 && !isLoading && results.length === 0 && (
-        <div className="absolute z-50 w-full mt-1 bg-gray-800 border border-gray-600 rounded-md shadow-lg p-2 text-xs text-gray-400">
+        <div className="absolute z-50 w-full mt-1 bg-[var(--bg-secondary)] border border-[var(--glass-border)] rounded-md shadow-lg p-2 text-xs text-[var(--text-muted)]">
           No teams found for "{query}"
         </div>
       )}
-      
+
       {/* Error message */}
       {error && (
-        <div className="absolute z-50 w-full mt-1 bg-red-50 border border-red-700 rounded-md p-2 text-xs text-red-600">
+        <div className="absolute z-50 w-full mt-1 bg-[var(--danger-muted)] border border-[var(--danger)] rounded-md p-2 text-xs text-[var(--danger)]">
           {error}
         </div>
       )}
@@ -249,32 +244,32 @@ const LeagueSearchInput = ({ onSelect, placeholder = 'Search for a league...' })
         onFocus={() => results.length > 0 && setShowDropdown(true)}
         onBlur={handleBlur}
         placeholder={placeholder}
-        className="w-full px-2 py-1 text-xs border border-gray-600 rounded focus:outline-none focus:ring-1 focus:ring-amber-500"
+        className="input px-2 py-1 text-xs"
         autoFocus
       />
-      
+
       {/* Loading indicator */}
       {isLoading && (
         <div className="absolute right-2 top-1/2 -translate-y-1/2">
-          <div className="w-3 h-3 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-3 h-3 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
         </div>
       )}
-      
+
       {/* Dropdown results */}
       {showDropdown && results.length > 0 && (
-        <div className="absolute z-50 w-full mt-1 bg-gray-800 border border-gray-600 rounded-md shadow-lg max-h-48 overflow-y-auto">
+        <div className="absolute z-50 w-full mt-1 bg-[var(--bg-secondary)] border border-[var(--glass-border)] rounded-md shadow-lg max-h-48 overflow-y-auto">
           {results.map((league) => (
             <button
               key={league.id}
               type="button"
               onClick={() => handleSelect(league)}
-              className="w-full px-3 py-2 text-left text-xs hover:bg-gray-700 flex items-center gap-2"
+              className="w-full px-3 py-2 text-left text-xs hover:bg-[var(--bg-tertiary)] flex items-center gap-2"
             >
               {/* League logo if available */}
               {league.image_path && (
-                <img 
-                  src={league.image_path} 
-                  alt="" 
+                <img
+                  src={league.image_path}
+                  alt=""
                   className="w-5 h-5 object-contain"
                   onError={(e) => e.target.style.display = 'none'}
                 />
@@ -282,23 +277,23 @@ const LeagueSearchInput = ({ onSelect, placeholder = 'Search for a league...' })
               <span>{league.name}</span>
               {/* Show country if available */}
               {league.country?.name && (
-                <span className="text-gray-400">({league.country.name})</span>
+                <span className="text-[var(--text-muted)]">({league.country.name})</span>
               )}
             </button>
           ))}
         </div>
       )}
-      
+
       {/* No results message */}
       {showDropdown && query.length >= 2 && !isLoading && results.length === 0 && (
-        <div className="absolute z-50 w-full mt-1 bg-gray-800 border border-gray-600 rounded-md shadow-lg p-2 text-xs text-gray-400">
+        <div className="absolute z-50 w-full mt-1 bg-[var(--bg-secondary)] border border-[var(--glass-border)] rounded-md shadow-lg p-2 text-xs text-[var(--text-muted)]">
           No leagues found for "{query}"
         </div>
       )}
-      
+
       {/* Error message */}
       {error && (
-        <div className="absolute z-50 w-full mt-1 bg-red-50 border border-red-700 rounded-md p-2 text-xs text-red-600">
+        <div className="absolute z-50 w-full mt-1 bg-[var(--danger-muted)] border border-[var(--danger)] rounded-md p-2 text-xs text-[var(--danger)]">
           {error}
         </div>
       )}
@@ -329,11 +324,11 @@ const LinkTag = ({ link, isPrimary, onRemove, onSetPrimary, editable = false }) 
     : typeLabel;                          // Category only
   
   return (
-    <span 
+    <span
       className={`inline-flex items-center rounded-full text-xs font-medium
-        ${isPrimary 
-          ? 'bg-amber-900/30 text-amber-400' 
-          : 'bg-gray-700 text-gray-400'
+        ${isPrimary
+          ? 'bg-[var(--accent-muted)] text-[var(--accent-hover)]'
+          : 'bg-[var(--bg-tertiary)] text-[var(--text-muted)]'
         }`}
     >
       {editable && onSetPrimary && (
@@ -341,15 +336,15 @@ const LinkTag = ({ link, isPrimary, onRemove, onSetPrimary, editable = false }) 
           type="button"
           onClick={() => onSetPrimary(link)}
           className={`px-1.5 py-0.5 rounded-l-full transition-colors
-            ${isPrimary ? 'text-amber-500' : 'text-gray-400 hover:text-yellow-500'}`}
+            ${isPrimary ? 'text-[var(--accent)]' : 'text-[var(--text-muted)] hover:text-[var(--warning)]'}`}
           title={isPrimary ? 'Primary link' : 'Set as primary'}
         >
           {isPrimary ? '★' : '☆'}
         </button>
       )}
-      
+
       <span className={`py-0.5 ${editable ? '' : 'px-2'} flex items-center gap-1`}>
-        <AppIcon name={getContextIconName(link.contextType)} size="xs" className="text-gray-400" />
+        <AppIcon name={getContextIconName(link.contextType)} size="xs" className="text-[var(--text-muted)]" />
         <span>{displayLabel}</span>
       </span>
       
@@ -357,7 +352,7 @@ const LinkTag = ({ link, isPrimary, onRemove, onSetPrimary, editable = false }) 
         <button
           type="button"
           onClick={() => onRemove(link)}
-          className="px-1.5 py-0.5 rounded-r-full hover:bg-red-200 hover:text-red-600 transition-colors"
+          className="px-1.5 py-0.5 rounded-r-full hover:bg-[var(--danger-muted)] hover:text-[var(--danger)] transition-colors"
           title="Remove link"
         >
           ×
@@ -419,7 +414,7 @@ const DraggableLinkList = ({ links, onReorder, onRemove, onMakePrimary }) => {
   
   if (links.length === 0) {
     return (
-      <div className="p-4 bg-gray-700 rounded-md text-center text-sm text-gray-400">
+      <div className="p-4 bg-[var(--bg-tertiary)] rounded-md text-center text-sm text-[var(--text-muted)]">
         No links yet - add at least one
       </div>
     );
@@ -433,9 +428,9 @@ const DraggableLinkList = ({ links, onReorder, onRemove, onMakePrimary }) => {
             ref={provided.innerRef}
             {...provided.droppableProps}
             className={`rounded-md border transition-colors ${
-              snapshot.isDraggingOver 
-                ? 'bg-blue-900/30 border-blue-700' 
-                : 'bg-gray-700 border-gray-700'
+              snapshot.isDraggingOver
+                ? 'bg-[var(--accent-muted)] border-[var(--accent)]'
+                : 'bg-[var(--bg-tertiary)] border-[var(--bg-tertiary)]'
             }`}
           >
             {links.map((link, index) => {
@@ -453,17 +448,17 @@ const DraggableLinkList = ({ links, onReorder, onRemove, onMakePrimary }) => {
                       ref={provided.innerRef}
                       {...provided.draggableProps}
                       className={`flex items-center gap-2 px-3 py-2 border-b last:border-b-0 transition-colors ${
-                        snapshot.isDragging 
-                          ? 'bg-gray-800 shadow-lg rounded-md border-blue-300' 
-                          : isPrimary 
-                            ? 'bg-blue-900/30' 
-                            : 'bg-gray-800 hover:bg-gray-700'
+                        snapshot.isDragging
+                          ? 'bg-[var(--bg-secondary)] shadow-lg rounded-md border-[var(--accent)]'
+                          : isPrimary
+                            ? 'bg-[var(--accent-muted)]'
+                            : 'bg-[var(--bg-secondary)] hover:bg-[var(--bg-tertiary)]'
                       }`}
                     >
                       {/* Drag handle */}
                       <div 
                         {...provided.dragHandleProps}
-                        className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-gray-400"
+                        className="cursor-grab active:cursor-grabbing text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
                         title="Drag to reorder"
                       >
                         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -477,9 +472,9 @@ const DraggableLinkList = ({ links, onReorder, onRemove, onMakePrimary }) => {
                         onClick={() => handleStarClick(index)}
                         disabled={isPrimary}
                         className={`text-lg leading-none transition-colors ${
-                          isPrimary 
-                            ? 'text-yellow-500 cursor-default' 
-                            : 'text-gray-300 hover:text-yellow-400 cursor-pointer'
+                          isPrimary
+                            ? 'text-[var(--warning)] cursor-default'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--warning)] cursor-pointer'
                         }`}
                         title={isPrimary ? 'Primary link' : 'Click to make primary'}
                       >
@@ -488,9 +483,9 @@ const DraggableLinkList = ({ links, onReorder, onRemove, onMakePrimary }) => {
                       
                       {/* Link content */}
                       <div className="flex-1 flex items-center gap-1.5 min-w-0">
-                        <AppIcon name={getContextIconName(link.contextType)} size="sm" className="text-gray-400" />
+                        <AppIcon name={getContextIconName(link.contextType)} size="sm" className="text-[var(--text-muted)]" />
                         <span className={`text-sm truncate ${
-                          isPrimary ? 'font-medium text-amber-400' : 'text-gray-300'
+                          isPrimary ? 'font-medium text-[var(--accent-hover)]' : 'text-[var(--text-secondary)]'
                         }`}>
                           {getDisplayLabel(link)}
                         </span>
@@ -500,7 +495,7 @@ const DraggableLinkList = ({ links, onReorder, onRemove, onMakePrimary }) => {
                       <button
                         type="button"
                         onClick={() => onRemove(link)}
-                        className="text-gray-400 hover:text-red-500 transition-colors p-1"
+                        className="text-[var(--text-muted)] hover:text-[var(--danger)] transition-colors p-1"
                         title="Remove link"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -693,11 +688,11 @@ const AddLinkInline = ({ onAdd, onCancel, existingTypes }) => {
       <select
         value={selectedType}
         onChange={(e) => handleTypeChange(e.target.value)}
-        className="px-2 py-1 text-xs border border-gray-600 rounded focus:outline-none focus:ring-1 focus:ring-amber-500"
+        className="input px-2 py-1 text-xs"
       >
         {CONTEXT_TYPES.filter(t => t.value !== 'all').map(type => (
           <option key={type.value} value={type.value}>
-            {type.icon} {type.label}
+            {type.label}
           </option>
         ))}
       </select>
@@ -726,21 +721,21 @@ const AddLinkInline = ({ onAdd, onCancel, existingTypes }) => {
           onChange={(e) => setLabelValue(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={getPlaceholder()}
-          className="flex-1 px-2 py-1 text-xs border border-gray-600 rounded focus:outline-none focus:ring-1 focus:ring-amber-500"
+          className="input flex-1 px-2 py-1 text-xs"
           autoFocus
         />
       )}
       
       {/* Show duplicate warning for teams (only shows if duplicate selected) */}
       {selectedType === 'team' && selectedTeam && (
-        <span className="text-xs text-amber-600 font-medium">
+        <span className="text-xs text-[var(--warning)] font-medium">
           ⚠ {selectedTeam.label} already added
         </span>
       )}
       
       {/* Show duplicate warning for leagues (only shows if duplicate selected) */}
       {selectedType === 'league' && selectedLeague && (
-        <span className="text-xs text-amber-600 font-medium">
+        <span className="text-xs text-[var(--warning)] font-medium">
           ⚠ {selectedLeague.label} already added
         </span>
       )}
@@ -749,7 +744,7 @@ const AddLinkInline = ({ onAdd, onCancel, existingTypes }) => {
         type="button"
         onClick={handleAdd}
         disabled={isAddDisabled()}
-        className="px-2 py-1 text-xs bg-amber-500 text-gray-900 rounded hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="btn btn-primary px-2 py-1 text-xs disabled:opacity-50 disabled:cursor-not-allowed"
         title={getButtonTitle()}
       >
         Add
@@ -757,7 +752,7 @@ const AddLinkInline = ({ onAdd, onCancel, existingTypes }) => {
       <button
         type="button"
         onClick={onCancel}
-        className="px-2 py-1 text-xs text-gray-400 hover:text-gray-300"
+        className="btn btn-ghost px-2 py-1 text-xs"
       >
         Cancel
       </button>
@@ -860,67 +855,67 @@ const EditNoteModal = ({ note, onSave, onCancel, saving }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-      <div className="bg-gray-800 rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
+      <div className="glass w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-xl">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-gray-700 flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-gray-100">Edit Note</h2>
+        <div className="px-6 py-4 border-b border-[var(--glass-border)] flex items-center justify-between">
+          <h2 className="text-xl font-semibold text-[var(--text-primary)]" style={{ fontFamily: 'var(--font-display)' }}>Edit Note</h2>
           <button
             onClick={onCancel}
-            className="text-gray-400 hover:text-gray-400 text-2xl leading-none"
+            className="text-[var(--text-muted)] hover:text-[var(--text-primary)] text-2xl leading-none"
           >
             ×
           </button>
         </div>
-        
+
         {/* Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto" style={{ maxHeight: 'calc(90vh - 140px)' }}>
           {error && (
-            <div className="bg-red-900/30 text-red-400 p-3 rounded-md text-sm">
+            <div className="bg-[var(--danger-muted)] text-[var(--danger)] p-3 rounded-md text-sm">
               {error}
             </div>
           )}
-          
+
           {/* Title */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
               Title
             </label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="input w-full"
               placeholder="Note title"
               required
             />
           </div>
-          
+
           {/* Content */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
               Content
             </label>
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
               rows={6}
-              className="w-full px-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="input w-full"
               placeholder="Your notes..."
               required
             />
           </div>
-          
+
           {/* Links */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-medium text-gray-300">
+              <label className="block text-sm font-medium text-[var(--text-secondary)]">
                 Links ({links.length}/{MAX_LINKS})
               </label>
               {links.length < MAX_LINKS && !showAddLink && (
                 <button
                   type="button"
                   onClick={() => setShowAddLink(true)}
-                  className="text-sm text-amber-500 hover:text-amber-400"
+                  className="text-sm text-[var(--accent)] hover:text-[var(--accent-hover)]"
                 >
                   + Add Link
                 </button>
@@ -943,18 +938,18 @@ const EditNoteModal = ({ note, onSave, onCancel, saving }) => {
               />
             )}
             
-            <p className="mt-2 text-xs text-gray-400">
+            <p className="mt-2 text-xs text-[var(--text-muted)]">
               ★ First link is primary • Drag to reorder or click ☆ to make primary
             </p>
           </div>
         </form>
-        
+
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-gray-700 flex justify-end space-x-3">
+        <div className="px-6 py-4 border-t border-[var(--glass-border)] flex justify-end space-x-3">
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 text-gray-400 hover:text-gray-200"
+            className="btn btn-ghost"
             disabled={saving}
           >
             Cancel
@@ -962,7 +957,7 @@ const EditNoteModal = ({ note, onSave, onCancel, saving }) => {
           <button
             onClick={handleSubmit}
             disabled={saving}
-            className="px-4 py-2 bg-amber-500 text-gray-900 rounded-md hover:bg-amber-600 disabled:opacity-50"
+            className="btn btn-primary disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Save Changes'}
           </button>
@@ -1054,10 +1049,10 @@ const CreateNoteModal = ({ onSave, onCancel, saving }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-      <div className="bg-gray-800 rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
+      <div className="glass w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-xl">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-gray-700 flex items-center justify-between bg-amber-500">
-          <h2 className="text-xl font-semibold text-white">Create New Note</h2>
+        <div className="px-6 py-4 border-b border-[var(--glass-border)] flex items-center justify-between bg-[var(--accent)]">
+          <h2 className="text-xl font-semibold text-white" style={{ fontFamily: 'var(--font-display)' }}>Create New Note</h2>
           <button
             onClick={onCancel}
             className="text-white/80 hover:text-white text-2xl leading-none"
@@ -1065,57 +1060,57 @@ const CreateNoteModal = ({ onSave, onCancel, saving }) => {
             ×
           </button>
         </div>
-        
+
         {/* Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto" style={{ maxHeight: 'calc(90vh - 140px)' }}>
           {error && (
-            <div className="bg-red-900/30 text-red-400 p-3 rounded-md text-sm">
+            <div className="bg-[var(--danger-muted)] text-[var(--danger)] p-3 rounded-md text-sm">
               {error}
             </div>
           )}
-          
+
           {/* Title */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
               Title
             </label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="input w-full"
               placeholder="Note title"
               required
               autoFocus
             />
           </div>
-          
+
           {/* Content */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
               Content
             </label>
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
               rows={6}
-              className="w-full px-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="input w-full"
               placeholder="Your betting research notes..."
               required
             />
           </div>
-          
+
           {/* Links */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-medium text-gray-300">
+              <label className="block text-sm font-medium text-[var(--text-secondary)]">
                 Links ({links.length}/{MAX_LINKS})
               </label>
               {links.length < MAX_LINKS && !showAddLink && (
                 <button
                   type="button"
                   onClick={() => setShowAddLink(true)}
-                  className="text-sm text-amber-500 hover:text-amber-400"
+                  className="text-sm text-[var(--accent)] hover:text-[var(--accent-hover)]"
                 >
                   + Add Link
                 </button>
@@ -1138,18 +1133,18 @@ const CreateNoteModal = ({ onSave, onCancel, saving }) => {
               />
             )}
             
-            <p className="mt-2 text-xs text-gray-400">
+            <p className="mt-2 text-xs text-[var(--text-muted)]">
               ★ First link is primary • Drag to reorder or click ☆ to make primary
             </p>
           </div>
         </form>
-        
+
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-gray-700 flex justify-end space-x-3">
+        <div className="px-6 py-4 border-t border-[var(--glass-border)] flex justify-end space-x-3">
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 text-gray-400 hover:text-gray-200"
+            className="btn btn-ghost"
             disabled={saving}
           >
             Cancel
@@ -1157,7 +1152,7 @@ const CreateNoteModal = ({ onSave, onCancel, saving }) => {
           <button
             onClick={handleSubmit}
             disabled={saving}
-            className="px-4 py-2 bg-amber-500 text-gray-900 rounded-md hover:bg-amber-600 disabled:opacity-50"
+            className="btn btn-primary disabled:opacity-50"
           >
             {saving ? 'Creating...' : 'Create Note'}
           </button>
@@ -1175,26 +1170,26 @@ const NoteCard = ({ note, onEdit, onDelete }) => {
   const otherLinks = note.links?.filter(l => l !== primaryLink) || [];
   
   return (
-    <div className="bg-gray-800 rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow">
+    <div className="glass p-4 hover:shadow-lg transition-shadow">
       <div className="flex items-start justify-between gap-4">
         {/* Note content */}
         <div className="flex-1 min-w-0">
           {/* Title */}
           <Link
             to={`/notes/${note.id}`}
-            className="text-lg font-semibold text-gray-100 hover:text-amber-500 line-clamp-1"
+            className="text-lg font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] line-clamp-1"
           >
             {note.title}
           </Link>
-          
+
           {/* Date */}
-          <p className="text-xs text-gray-400 mt-0.5">
-            {formatDate(note.updatedAt || note.createdAt)}
+          <p className="text-xs text-[var(--text-muted)] mt-0.5">
+            {formatNoteDate(note.updatedAt || note.createdAt)}
           </p>
-          
+
           {/* Content preview */}
           {note.content && (
-            <p className="text-gray-400 mt-2 text-sm line-clamp-2">
+            <p className="text-[var(--text-muted)] mt-2 text-sm line-clamp-2">
               {note.content}
             </p>
           )}
@@ -1218,13 +1213,13 @@ const NoteCard = ({ note, onEdit, onDelete }) => {
         <div className="flex flex-col space-y-1 flex-shrink-0">
           <button
             onClick={() => onEdit(note)}
-            className="px-3 py-1 text-sm text-amber-500 hover:text-amber-400 hover:bg-gray-700 rounded transition-colors"
+            className="px-3 py-1 text-sm text-[var(--accent)] hover:text-[var(--accent-hover)] hover:bg-[var(--bg-tertiary)] rounded transition-colors"
           >
             Edit
           </button>
           <button
             onClick={() => onDelete(note)}
-            className="px-3 py-1 text-sm text-red-500 hover:text-red-700 hover:bg-red-900/30 rounded transition-colors"
+            className="px-3 py-1 text-sm text-[var(--danger)] hover:bg-[var(--danger-muted)] rounded transition-colors"
           >
             Delete
           </button>
@@ -1238,8 +1233,13 @@ const NoteCard = ({ note, onEdit, onDelete }) => {
 // MAIN NOTES PAGE COMPONENT
 // ============================================
 const Notes = () => {
-  const { token } = useAuth();
-  
+  const { token, user } = useAuth();
+  const timezone = user?.timezone || 'America/New_York';
+  const dateFormat = user?.dateFormat || 'US';
+
+  // Helper: format note timestamps using centralized formatter
+  const formatNoteDate = (dateString) => formatDateUtil(dateString, timezone, dateFormat);
+
   // Data state
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -1405,14 +1405,14 @@ const Notes = () => {
       {/* ============================================ */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-100">My Notes</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]" style={{ fontFamily: 'var(--font-display)' }}>My Notes</h1>
+          <p className="text-sm text-[var(--text-muted)] mt-1">
             {notes.length} {notes.length === 1 ? 'note' : 'notes'} total
           </p>
         </div>
         <button
           onClick={() => setShowCreate(true)}
-          className="bg-amber-500 text-gray-900 px-4 py-2 rounded-md hover:bg-amber-600 flex items-center space-x-2"
+          className="btn btn-primary flex items-center space-x-2"
         >
           <span>+</span>
           <span>New Note</span>
@@ -1422,10 +1422,10 @@ const Notes = () => {
       {/* ============================================ */}
       {/* SEARCH AND FILTERS */}
       {/* ============================================ */}
-      <div className="bg-gray-800 rounded-lg shadow-md p-4 space-y-4">
+      <div className="glass p-4 space-y-4">
         {/* Search bar */}
         <div className="relative">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]">
             🔍
           </span>
           <input
@@ -1433,18 +1433,18 @@ const Notes = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search notes by title, content, or links..."
-            className="w-full pl-10 pr-4 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500"
+            className="input w-full pl-10 pr-4"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-400"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             >
               ×
             </button>
           )}
         </div>
-        
+
         {/* Type filter buttons */}
         <div className="flex flex-wrap gap-2">
           {CONTEXT_TYPES.map(type => (
@@ -1453,16 +1453,16 @@ const Notes = () => {
               onClick={() => setFilterType(type.value)}
               className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors
                 ${filterType === type.value
-                  ? 'bg-amber-500 text-gray-900'
-                  : 'bg-gray-700 text-gray-400 hover:bg-gray-600'
+                  ? 'bg-[var(--accent)] text-white'
+                  : 'bg-[var(--bg-tertiary)] text-[var(--text-muted)] hover:bg-[var(--bg-tertiary)]'
                 }`}
             >
-              {type.icon} {type.label}
+              <AppIcon name={type.iconName} size="xs" /> {type.label}
               {linkTypeCounts[type.value] > 0 && (
                 <span className={`ml-1.5 px-1.5 py-0.5 rounded-full text-xs
                   ${filterType === type.value
-                    ? 'bg-amber-500 text-gray-900'
-                    : 'bg-gray-600 text-gray-400'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-[var(--bg-secondary)] text-[var(--text-muted)]'
                   }`}
                 >
                   {linkTypeCounts[type.value]}
@@ -1477,7 +1477,7 @@ const Notes = () => {
       {/* ERROR MESSAGE */}
       {/* ============================================ */}
       {error && (
-        <div className="bg-red-900/30 text-red-400 p-3 rounded-md">
+        <div className="bg-[var(--danger-muted)] text-[var(--danger)] p-3 rounded-md">
           {error}
         </div>
       )}
@@ -1486,15 +1486,15 @@ const Notes = () => {
       {/* NOTES LIST */}
       {/* ============================================ */}
       {loading ? (
-        <div className="text-center py-12 text-gray-400">
+        <div className="text-center py-12 text-[var(--text-muted)]">
           Loading notes...
         </div>
       ) : filteredNotes.length === 0 ? (
-        <div className="text-center py-12 bg-gray-800 rounded-lg shadow-md">
+        <div className="text-center py-12 glass">
           {searchQuery || filterType !== 'all' ? (
             <>
-              <p className="text-gray-400 text-lg">No notes found</p>
-              <p className="text-gray-400 text-sm mt-1">
+              <p className="text-[var(--text-muted)] text-lg">No notes found</p>
+              <p className="text-[var(--text-muted)] text-sm mt-1">
                 Try adjusting your search or filters
               </p>
               <button
@@ -1502,20 +1502,20 @@ const Notes = () => {
                   setSearchQuery('');
                   setFilterType('all');
                 }}
-                className="mt-4 text-amber-500 hover:text-amber-400"
+                className="mt-4 text-[var(--accent)] hover:text-[var(--accent-hover)]"
               >
                 Clear filters
               </button>
             </>
           ) : (
             <>
-              <p className="text-gray-400 text-lg">No notes yet</p>
-              <p className="text-gray-400 text-sm mt-1">
+              <p className="text-[var(--text-muted)] text-lg">No notes yet</p>
+              <p className="text-[var(--text-muted)] text-sm mt-1">
                 Create your first note to get started!
               </p>
               <button
                 onClick={() => setShowCreate(true)}
-                className="mt-4 bg-amber-500 text-gray-900 px-4 py-2 rounded-md hover:bg-amber-600"
+                className="mt-4 btn btn-primary"
               >
                 Create Note
               </button>
@@ -1526,7 +1526,7 @@ const Notes = () => {
         <div className="space-y-4">
           {/* Results count */}
           {(searchQuery || filterType !== 'all') && (
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-[var(--text-muted)]">
               Showing {filteredNotes.length} of {notes.length} notes
             </p>
           )}

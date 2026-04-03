@@ -81,8 +81,8 @@ const LinkTag = ({ link, isPrimary, onRemove, onSetPrimary, canRemove }) => {
     <div
       className={`inline-flex items-center rounded-full text-xs font-medium
         ${isPrimary
-          ? 'bg-amber-900/30 text-amber-400 ring-2 ring-amber-500'
-          : 'bg-gray-700 text-gray-300'
+          ? 'bg-[var(--accent-muted)] text-[var(--accent-hover)] ring-2 ring-[var(--accent)]'
+          : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)]'
         }`}
     >
       {/* Make Primary button (star icon) */}
@@ -90,7 +90,7 @@ const LinkTag = ({ link, isPrimary, onRemove, onSetPrimary, canRemove }) => {
         type="button"
         onClick={() => onSetPrimary(link)}
         className={`px-2 py-1 rounded-l-full hover:bg-opacity-80 transition-colors
-          ${isPrimary ? 'text-blue-600' : 'text-gray-400 hover:text-yellow-500'}`}
+          ${isPrimary ? 'text-[var(--accent)]' : 'text-[var(--text-muted)] hover:text-[var(--warning)]'}`}
         title={isPrimary ? 'Primary link' : 'Set as primary'}
       >
         {isPrimary ? '★' : '☆'}
@@ -98,7 +98,7 @@ const LinkTag = ({ link, isPrimary, onRemove, onSetPrimary, canRemove }) => {
       
       {/* Link content */}
       <span className="py-1 flex items-center gap-1">
-        <AppIcon name={getContextIconName(link.contextType)} size="xs" className="text-gray-400" />
+        <AppIcon name={getContextIconName(link.contextType)} size="xs" className="text-[var(--text-muted)]" />
         <span>{displayLabel}</span>
       </span>
       
@@ -166,13 +166,13 @@ const AddLinkForm = ({ onAdd, onCancel, existingTypes }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="mt-2 p-2 bg-gray-700 rounded-lg border border-gray-600">
+    <form onSubmit={handleSubmit} className="mt-2 p-2 bg-[var(--bg-tertiary)] rounded-lg border border-[var(--glass-border)]">
       <div className="flex flex-col space-y-2">
         {/* Category dropdown (required) */}
         <select
           value={selectedType}
           onChange={(e) => setSelectedType(e.target.value)}
-          className="w-full px-2 py-1 text-sm border border-gray-600 rounded bg-gray-800 text-gray-100 focus:outline-none focus:ring-1 focus:ring-amber-500"
+          className="w-full px-2 py-1 text-sm border border-[var(--glass-border)] rounded bg-[var(--bg-secondary)] text-[var(--text-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
         >
           {CONTEXT_TYPES.map(type => (
             <option key={type.value} value={type.value}>
@@ -180,7 +180,7 @@ const AddLinkForm = ({ onAdd, onCancel, existingTypes }) => {
             </option>
           ))}
         </select>
-        
+
         {/* Optional ID/name input (not shown for 'general' since it's always just a category) */}
         {selectedType !== 'general' && (
           <input
@@ -188,7 +188,7 @@ const AddLinkForm = ({ onAdd, onCancel, existingTypes }) => {
             value={labelValue}
             onChange={(e) => setLabelValue(e.target.value)}
             placeholder={getPlaceholder()}
-            className="w-full px-2 py-1 text-sm border border-gray-600 rounded bg-gray-800 text-gray-100 focus:outline-none focus:ring-1 focus:ring-amber-500"
+            className="input w-full px-2 py-1 text-sm"
             autoFocus
           />
         )}
@@ -198,14 +198,14 @@ const AddLinkForm = ({ onAdd, onCancel, existingTypes }) => {
           <button
             type="button"
             onClick={onCancel}
-            className="px-2 py-1 text-xs text-gray-400 hover:text-gray-200"
+            className="btn-ghost px-2 py-1 text-xs"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isDuplicate}
-            className="px-3 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn btn-primary px-3 py-1 text-xs disabled:opacity-50 disabled:cursor-not-allowed"
             title={isDuplicate ? 'This link already exists' : 'Add link'}
           >
             Add
@@ -462,8 +462,8 @@ const FloatingNoteWidget = ({
       <button
         onClick={handleOpen}
         className="fixed bottom-6 right-6 z-50
-                   bg-blue-600 hover:bg-blue-700 
-                   text-white font-medium
+                   btn btn-primary
+                   font-medium
                    px-4 py-3 rounded-full
                    shadow-lg hover:shadow-xl
                    transition-all duration-200
@@ -486,9 +486,9 @@ const FloatingNoteWidget = ({
   // EXPANDED STATE - Full form on the right side
   // ============================================
   return (
-    <div 
+    <div
       className="fixed top-24 right-6 z-50 w-96
-                 bg-gray-800 rounded-lg shadow-2xl border border-gray-600
+                 glass rounded-lg shadow-2xl border border-[var(--glass-border)]
                  transition-all duration-200
                  flex flex-col"
       style={{ maxHeight: 'calc(100vh - 120px)' }}
@@ -496,7 +496,7 @@ const FloatingNoteWidget = ({
       {/* ============================================ */}
       {/* HEADER */}
       {/* ============================================ */}
-      <div className="px-4 py-3 bg-blue-600 rounded-t-lg flex items-center justify-between flex-shrink-0">
+      <div className="px-4 py-3 bg-[var(--accent)] rounded-t-lg flex items-center justify-between flex-shrink-0">
         <div className="flex items-center space-x-2">
           <AppIcon name="notes" size="md" className="text-white" />
           <h3 className="font-semibold text-white">Add Note</h3>
@@ -528,15 +528,15 @@ const FloatingNoteWidget = ({
         {/* ============================================ */}
         {/* LINKS SECTION - Editable */}
         {/* ============================================ */}
-        <div className="px-4 py-3 bg-gray-700 border-b border-gray-600">
+        <div className="px-4 py-3 bg-[var(--bg-tertiary)] border-b border-[var(--glass-border)]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-gray-500 font-medium">
+            <span className="text-xs text-[var(--text-muted)] font-medium">
               Linked to ({links.length}/{MAX_LINKS}):
             </span>
             {links.length < MAX_LINKS && !showAddLink && (
               <button
                 onClick={() => setShowAddLink(true)}
-                className="text-xs text-amber-500 hover:text-amber-400 font-medium"
+                className="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium"
               >
                 + Add Link
               </button>
@@ -567,7 +567,7 @@ const FloatingNoteWidget = ({
           )}
           
           {/* Help text */}
-          <div className="mt-2 text-xs text-gray-400">
+          <div className="mt-2 text-xs text-[var(--text-muted)]">
             ★ = primary link • Click star to change
           </div>
         </div>
@@ -578,48 +578,44 @@ const FloatingNoteWidget = ({
         <div className="p-4 space-y-4">
           {/* Error message */}
           {error && (
-            <div className="bg-red-900/30 text-red-400 p-2 rounded text-sm flex items-start space-x-2">
-              <AppIcon name="warning" size="sm" className="text-red-400" />
+            <div className="bg-[var(--danger-muted)] text-[var(--danger)] p-2 rounded text-sm flex items-start space-x-2">
+              <AppIcon name="warning" size="sm" className="text-[var(--danger)]" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Success message */}
           {success && (
-            <div className="bg-green-900/30 text-green-400 p-2 rounded text-sm flex items-center space-x-2">
-              <AppIcon name="checkmark" size="sm" className="text-green-400" />
+            <div className="bg-[var(--success-muted)] text-[var(--success)] p-2 rounded text-sm flex items-center space-x-2">
+              <AppIcon name="checkmark" size="sm" className="text-[var(--success)]" />
               <span>Note saved successfully!</span>
             </div>
           )}
 
           {/* Title field */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
               Title
             </label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-800 text-gray-100
-                         focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500
-                         text-sm placeholder-gray-500"
+              className="input w-full text-sm"
               placeholder="Note title..."
             />
           </div>
 
           {/* Content field */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
               Content
             </label>
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
               rows={5}
-              className="w-full px-3 py-2 border border-gray-600 rounded-md bg-gray-800 text-gray-100
-                         focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500
-                         text-sm resize-none placeholder-gray-500"
+              className="input w-full text-sm resize-none"
               placeholder="Your betting research notes..."
               autoFocus
             />
@@ -630,10 +626,10 @@ const FloatingNoteWidget = ({
       {/* ============================================ */}
       {/* FOOTER - Action buttons */}
       {/* ============================================ */}
-      <div className="px-4 py-3 border-t border-gray-600 flex justify-end space-x-2 flex-shrink-0">
+      <div className="px-4 py-3 border-t border-[var(--glass-border)] flex justify-end space-x-2 flex-shrink-0">
         <button
           onClick={handleClose}
-          className="px-4 py-2 text-gray-400 hover:text-gray-200 text-sm"
+          className="btn-ghost px-4 py-2 text-sm"
           disabled={saving}
         >
           Cancel
@@ -641,8 +637,8 @@ const FloatingNoteWidget = ({
         <button
           onClick={handleSave}
           disabled={saving || !content.trim() || links.length === 0}
-          className="px-4 py-2 bg-blue-600 text-white rounded-md 
-                     hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed
+          className="btn btn-primary px-4 py-2
+                     disabled:opacity-50 disabled:cursor-not-allowed
                      text-sm font-medium
                      flex items-center space-x-2"
         >

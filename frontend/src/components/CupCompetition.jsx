@@ -19,42 +19,14 @@
 
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { dataApi } from '../api/client';
 import AppIcon from './AppIcon';
-
-// ============================================
-// HELPER: Format date for display
-// ============================================
-const formatDate = (dateString) => {
-  if (!dateString) return 'TBD';
-  
-  // Parse as UTC to avoid timezone issues
-  const date = new Date(dateString + 'Z');
-  
-  return date.toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'America/New_York'
-  });
-};
-
-// ============================================
-// HELPER: Format time for display
-// ============================================
-const formatTime = (dateString) => {
-  if (!dateString) return '';
-  
-  // Parse as UTC to avoid timezone issues
-  const date = new Date(dateString + 'Z');
-  
-  return date.toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    timeZone: 'America/New_York'
-  });
-};
+import {
+  formatTime as formatTimeUtil,
+  formatDate as formatDateUtil,
+  formatShortDate as formatShortDateUtil
+} from '../utils/formatters';
 
 // ============================================
 // HELPER: Get match state display
@@ -84,13 +56,13 @@ const getMatchState = (fixture) => {
   // 22 = 2nd Half (INPLAY_2ND_HALF) - LIVE
   
   // FINISHED states (game is over, result is final)
-  if (state === 'FT' || stateId === 5) return { text: 'FT', class: 'bg-gray-500' };
-  if (state === 'AET' || stateId === 7) return { text: 'AET', class: 'bg-gray-500' };
-  if (state === 'FT_PEN' || stateId === 8) return { text: 'FT (Pen)', class: 'bg-gray-500' };
-  if (state === 'WO' || stateId === 15) return { text: 'W/O', class: 'bg-gray-500' };
-  
+  if (state === 'FT' || stateId === 5) return { text: 'FT', class: 'bg-[var(--text-muted)]' };
+  if (state === 'AET' || stateId === 7) return { text: 'AET', class: 'bg-[var(--text-muted)]' };
+  if (state === 'FT_PEN' || stateId === 8) return { text: 'FT (Pen)', class: 'bg-[var(--text-muted)]' };
+  if (state === 'WO' || stateId === 15) return { text: 'W/O', class: 'bg-[var(--text-muted)]' };
+
   // STALE/GHOST fixture (SportsMonks data issue)
-  if (state === 'AWAITING_UPDATES' || stateId === 19) return { text: 'Stale', class: 'bg-gray-400' };
+  if (state === 'AWAITING_UPDATES' || stateId === 19) return { text: 'Stale', class: 'bg-[var(--text-muted)]' };
   
   // LIVE states (game is currently being played)
   if (state === 'INPLAY_1ST_HALF' || stateId === 2) return { text: '1st Half', class: 'bg-red-500 animate-pulse' };
@@ -111,7 +83,7 @@ const getMatchState = (fixture) => {
   if (state === 'ABANDONED' || stateId === 16) return { text: 'Abandoned', class: 'bg-red-700' };
   if (state === 'INT' || stateId === 17) return { text: 'Interrupted', class: 'bg-orange-500' };
   
-  return { text: 'TBD', class: 'bg-gray-400' };
+  return { text: 'TBD', class: 'bg-[var(--text-muted)]' };
 };
 
 // ============================================
@@ -147,6 +119,21 @@ const CupCompetition = ({
   leagueLogo = null,      // URL to league logo image
   accentColor = 'blue'    // Tailwind color: red, green, blue, purple, etc.
 }) => {
+  // User preferences for date/time formatting
+  const { user } = useAuth();
+  const timezone = user?.timezone || 'America/New_York';
+  const dateFormat = user?.dateFormat || 'US';
+
+  // Preference-aware date/time helpers
+  const formatDate = (dateString) => {
+    if (!dateString) return 'TBD';
+    return formatShortDateUtil(dateString, timezone, dateFormat);
+  };
+  const formatTime = (dateString) => {
+    if (!dateString) return '';
+    return formatTimeUtil(dateString, timezone);
+  };
+
   // State for seasons dropdown
   const [seasons, setSeasons] = useState([]);
   const [selectedSeasonId, setSelectedSeasonId] = useState(null);
@@ -427,12 +414,12 @@ const CupCompetition = ({
       <Link
         key={fixture.id}
         to={`/fixtures/${fixture.id}`}
-        className="block bg-gray-700 hover:bg-gray-600 rounded-lg p-4 transition-colors"
+        className="block glass hover:bg-[var(--bg-tertiary)] rounded-lg p-4 transition-colors"
       >
         <div className="flex items-center justify-between">
           {/* Home Team */}
           <div className="flex-1 flex items-center justify-end space-x-3">
-            <span className="font-medium text-gray-100 text-right">
+            <span className="font-medium text-[var(--text-primary)] text-right">
               {homeTeam?.name || 'TBD'}
             </span>
             {homeTeam?.image_path && (
@@ -448,17 +435,17 @@ const CupCompetition = ({
           <div className="w-32 flex flex-col items-center mx-4">
             {isFinished ? (
               <div className="flex items-center space-x-2">
-                <span className="text-2xl font-bold text-gray-100">{score.home}</span>
-                <span className="text-gray-400">-</span>
-                <span className="text-2xl font-bold text-gray-100">{score.away}</span>
+                <span className="text-2xl font-bold text-[var(--text-primary)] font-display">{score.home}</span>
+                <span className="text-[var(--text-muted)]">-</span>
+                <span className="text-2xl font-bold text-[var(--text-primary)] font-display">{score.away}</span>
               </div>
             ) : (
               <div className="text-center">
-                <div className="text-sm font-medium text-gray-300">
+                <div className="text-sm font-medium text-[var(--text-secondary)]">
                   {formatDate(fixture.starting_at)}
                 </div>
-                <div className="text-xs text-gray-500">
-                  {formatTime(fixture.starting_at)} ET
+                <div className="text-xs text-[var(--text-muted)]">
+                  {formatTime(fixture.starting_at)}
                 </div>
               </div>
             )}
@@ -476,7 +463,7 @@ const CupCompetition = ({
                 className="w-8 h-8 object-contain"
               />
             )}
-            <span className="font-medium text-gray-100">
+            <span className="font-medium text-[var(--text-primary)]">
               {awayTeam?.name || 'TBD'}
             </span>
           </div>
@@ -484,8 +471,8 @@ const CupCompetition = ({
 
         {/* Venue */}
         {fixture.venue?.name && (
-          <div className="mt-2 text-center text-xs text-gray-500 flex items-center justify-center gap-1">
-            <AppIcon name="location" size="xs" className="text-gray-500" />
+          <div className="mt-2 text-center text-xs text-[var(--text-muted)] flex items-center justify-center gap-1">
+            <AppIcon name="location" size="xs" className="text-[var(--text-muted)]" />
             <span>{fixture.venue.name}</span>
           </div>
         )}
@@ -497,7 +484,7 @@ const CupCompetition = ({
   // RENDER
   // ============================================
   return (
-    <div className="bg-gray-800 rounded-lg shadow-md overflow-hidden">
+    <div className="glass rounded-lg shadow-md overflow-hidden">
       {/* Header with Season Selector */}
       <div className={`px-4 py-4 bg-gradient-to-r ${colors.gradient} flex items-center justify-between`}>
         <div className="flex items-center space-x-3">
@@ -552,7 +539,7 @@ const CupCompetition = ({
 
       {/* Stage Navigation Tabs */}
       {!stagesLoading && stages.length > 0 && (
-        <div className="bg-gray-900 px-4 py-3 overflow-x-auto">
+        <div className="bg-[var(--bg-primary)] px-4 py-3 overflow-x-auto">
           <div className="flex space-x-2 min-w-max">
             {stages.map((stage) => (
               <button
@@ -579,27 +566,25 @@ const CupCompetition = ({
 
       {/* Team Filter Input */}
       {!stagesLoading && allFixtures.length > 0 && (
-        <div className="px-4 py-3 bg-gray-700 border-b border-gray-600">
+        <div className="px-4 py-3 bg-[var(--bg-tertiary)] border-b border-[var(--glass-border)]">
           <div className="relative">
             <input
               type="text"
               placeholder="Filter by team name (e.g. 'ful' for Fulham)..."
               value={teamFilter}
               onChange={(e) => setTeamFilter(e.target.value)}
-              className="w-full px-4 py-2 pl-10 border border-gray-600 rounded-lg bg-gray-800 text-gray-100
-                         focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent
-                         text-sm placeholder-gray-500"
+              className="input w-full pl-10 text-sm"
             />
             {/* Search Icon */}
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]">
               🔍
             </span>
             {/* Clear Button */}
             {teamFilter && (
               <button
                 onClick={() => setTeamFilter('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 
-                           hover:text-gray-300 text-sm font-medium"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]
+                           hover:text-[var(--text-secondary)] text-sm font-medium"
               >
                 ✕
               </button>
@@ -607,7 +592,7 @@ const CupCompetition = ({
           </div>
           {/* Filter Results Count */}
           {teamFilter.trim() && (
-            <p className="text-xs text-gray-500 mt-2">
+            <p className="text-xs text-[var(--text-muted)] mt-2">
               {isShowingCrossStageResults ? (
                 // Cross-stage search results
                 crossStageResults.length > 0 ? (
@@ -631,7 +616,7 @@ const CupCompetition = ({
 
       {/* Error Message */}
       {error && (
-        <div className="bg-red-900/30 text-red-400 p-3 border-b border-gray-700">
+        <div className="bg-[var(--danger-muted)] text-[var(--danger)] p-3 border-b border-[var(--glass-border)]">
           {error}
         </div>
       )}
@@ -643,22 +628,22 @@ const CupCompetition = ({
         - OR stages are actively being fetched
       */}
       {seasonsLoading || stagesLoading ? (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-[var(--text-muted)]">
           Loading fixtures...
         </div>
       ) : stages.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-[var(--text-muted)]">
           No stages available for this season.
         </div>
       ) : fixtures.length === 0 && !isShowingCrossStageResults ? (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-[var(--text-muted)]">
           No fixtures in this stage yet.
         </div>
       ) : isShowingCrossStageResults && crossStageResults.length > 0 ? (
         /* Cross-Stage Search Results */
         <div className="p-4 space-y-6">
-          <div className="text-center pb-3 border-b border-gray-700">
-            <p className="text-sm text-gray-400">
+          <div className="text-center pb-3 border-b border-[var(--glass-border)]">
+            <p className="text-sm text-[var(--text-muted)]">
               🔍 Showing all "{teamFilter}" fixtures across rounds
             </p>
           </div>
@@ -667,7 +652,7 @@ const CupCompetition = ({
             <div key={stage.id} className="space-y-3">
               {/* Stage Header */}
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-gray-100">{stage.name}</h3>
+                <h3 className="font-semibold text-[var(--text-primary)]">{stage.name}</h3>
                 <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors.badge}`}>
                   {stageFixtures.length} {stageFixtures.length === 1 ? 'Match' : 'Matches'}
                 </span>
@@ -679,7 +664,7 @@ const CupCompetition = ({
           ))}
         </div>
       ) : isShowingCrossStageResults && crossStageResults.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-[var(--text-muted)]">
           No matches found for "{teamFilter}" in any round.
         </div>
       ) : (
@@ -687,11 +672,11 @@ const CupCompetition = ({
         <div className="p-4 space-y-3">
           {/* Stage Info Header */}
           {selectedStage && (
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-700">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-[var(--glass-border)]">
               <div>
-                <h3 className="font-semibold text-gray-100">{selectedStage.name}</h3>
+                <h3 className="font-semibold text-[var(--text-primary)]">{selectedStage.name}</h3>
                 {selectedStage.starting_at && (
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-[var(--text-muted)]">
                     {formatDate(selectedStage.starting_at)}
                     {selectedStage.ending_at && selectedStage.ending_at !== selectedStage.starting_at && (
                       <span> - {formatDate(selectedStage.ending_at)}</span>
@@ -712,9 +697,9 @@ const CupCompetition = ({
 
       {/* Footer with Stage Stats - Hide when showing cross-stage results */}
       {!stagesLoading && stages.length > 0 && selectedStage && !isShowingCrossStageResults && fixtures.length > 0 && (
-        <div className="px-4 py-3 bg-gray-700 border-t border-gray-600 text-xs text-gray-400">
+        <div className="px-4 py-3 bg-[var(--bg-tertiary)] border-t border-[var(--glass-border)] text-xs text-[var(--text-muted)]">
           <p>
-            <AppIcon name="stats" size="xs" className="text-gray-400 inline-block" /> <strong>Stage Status:</strong> {selectedStage.finished ? 'Completed' : 'In Progress'}
+            <AppIcon name="stats" size="xs" className="text-[var(--text-muted)] inline-block" /> <strong>Stage Status:</strong> {selectedStage.finished ? 'Completed' : 'In Progress'}
             {selectedStage.finished && fixtures.length > 0 && (
               <span> • All {fixtures.length} matches played</span>
             )}

@@ -19,23 +19,23 @@ import aiPredictionsIcon from '../assets/ai-probability-betsmoke-3.png';
  */
 const ExpandableSection = ({ title, isExpanded, onToggle, children }) => {
   return (
-    <div className="border border-gray-600 rounded-lg overflow-hidden">
+    <div className="border border-[var(--glass-border)] rounded-lg overflow-hidden">
       {/* Clickable Header */}
       <button
         onClick={onToggle}
-        className="w-full px-4 py-3 bg-gray-800/70 hover:bg-gray-800/90 flex items-center justify-between text-left transition-colors"
+        className="w-full px-4 py-3 bg-[var(--bg-secondary)] hover:bg-[var(--bg-tertiary)] flex items-center justify-between text-left transition-colors"
       >
-        <span className="font-medium text-amber-400">{title}</span>
+        <span className="font-medium text-[var(--accent)]">{title}</span>
         <AppIcon
           name={isExpanded ? 'chevron-down' : 'chevron-right'}
           size="md"
-          className="text-amber-500"
+          className="text-[var(--accent)]"
         />
       </button>
-      
+
       {/* Collapsible Content */}
       {isExpanded && (
-        <div className="px-4 py-3 bg-gray-800/50 border-t border-gray-600">
+        <div className="px-4 py-3 bg-[var(--bg-secondary)] border-t border-[var(--glass-border)]">
           {children}
         </div>
       )}
@@ -78,8 +78,8 @@ const ModelArchitecture = () => {
       {/* ============================================ */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-100">Model Architecture</h1>
-          <p className="text-sm text-gray-400 mt-1">
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]" style={{ fontFamily: 'var(--font-display)' }}>Model Architecture</h1>
+          <p className="text-sm text-[var(--text-muted)] mt-1">
             Learn how our AI prediction model works under the hood
           </p>
         </div>
@@ -88,12 +88,12 @@ const ModelArchitecture = () => {
       {/* ============================================ */}
       {/* HOW IT WORKS CARD */}
       {/* ============================================ */}
-      <div className="bg-gray-800 border border-gray-600 rounded-lg p-4">
-        <h3 className="font-semibold text-amber-400 mb-2 flex items-center gap-2">
+      <div className="glass p-4">
+        <h3 className="font-semibold text-[var(--accent)] mb-2 flex items-center gap-2" style={{ fontFamily: 'var(--font-display)' }}>
           <img src={aiPredictionsIcon} alt="AI Predictions" className="w-14 h-14 object-contain" />
           <span>AI Predictions: How it Works</span>
         </h3>
-        <div className="text-sm text-gray-300 space-y-3">
+        <div className="text-sm text-[var(--text-secondary)] space-y-3">
           <p>
             We're using a state-of-the-art, AI-driven Predictions API from SportsMonks, a leading football data platform.
           </p>
@@ -113,7 +113,7 @@ const ModelArchitecture = () => {
               isExpanded={expandedSections.dataInputs}
               onToggle={() => toggleSection('dataInputs')}
             >
-              <ul className="list-disc list-inside space-y-2 text-gray-400 text-sm">
+              <ul className="list-disc list-inside space-y-2 text-[var(--text-muted)] text-sm">
                 <li><strong>Event data</strong> — Passes, shots, fouls, timestamps, pitch coordinates</li>
                 <li><strong>Player & team metadata</strong> — Age, height, experience, injury history, team value</li>
                 <li><strong>Match context</strong> — Home/away, rest days, weather, referee</li>
@@ -128,7 +128,7 @@ const ModelArchitecture = () => {
               isExpanded={expandedSections.algorithms}
               onToggle={() => toggleSection('algorithms')}
             >
-              <ul className="list-disc list-inside space-y-2 text-gray-400 text-sm">
+              <ul className="list-disc list-inside space-y-2 text-[var(--text-muted)] text-sm">
                 <li><strong>Poisson regression</strong> — Models goal scoring as random events based on team strength</li>
                 <li><strong>Dixon & Coles model</strong> — Adjusts for low-scoring games (0-0, 1-1)</li>
                 <li><strong>Gradient boosting</strong> — XGBoost, LightGBM for complex pattern detection</li>
@@ -143,7 +143,7 @@ const ModelArchitecture = () => {
               isExpanded={expandedSections.limitations}
               onToggle={() => toggleSection('limitations')}
             >
-              <ul className="list-disc list-inside space-y-2 text-gray-400 text-sm">
+              <ul className="list-disc list-inside space-y-2 text-[var(--text-muted)] text-sm">
                 <li><strong>High randomness</strong> — Goals are rare events; deflections, referee decisions, and luck create noise</li>
                 <li><strong>Small sample sizes</strong> — Individual player data can be too limited for reliable estimates</li>
                 <li><strong>Shifting conditions</strong> — Transfers, injuries, and managerial changes mean past data may not predict future</li>
@@ -152,9 +152,9 @@ const ModelArchitecture = () => {
             </ExpandableSection>
           </div>
           
-          <p className="text-amber-500 text-xs mt-3">
-            Source: <a href="https://www.sportmonks.com/glossary/algorithm-predictive-modeling/" 
-              target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-400">
+          <p className="text-[var(--accent)] text-xs mt-3">
+            Source: <a href="https://www.sportmonks.com/glossary/algorithm-predictive-modeling/"
+              target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--accent-hover)]">
               SportsMonks - Algorithm (Predictive Modeling)
             </a>
           </p>

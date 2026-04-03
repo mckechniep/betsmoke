@@ -293,13 +293,13 @@ function getTimeAgoText(timestamp) {
 // Reusable across DefaultFixtures and SearchResults.
 function FixtureLegend() {
   return (
-    <div className="text-xs text-gray-400 flex items-center space-x-4 mb-2">
+    <div className="text-xs text-[var(--text-muted)] flex items-center space-x-4 mb-2">
       <div className="flex items-center space-x-1">
-        <div className="w-3 h-3 bg-green-500 rounded"></div>
+        <div className="w-3 h-3 bg-[var(--success)] rounded"></div>
         <span>Live Match</span>
       </div>
       <div className="flex items-center space-x-1">
-        <div className="w-3 h-3 bg-gray-400 rounded"></div>
+        <div className="w-3 h-3 bg-[var(--text-muted)] rounded"></div>
         <span>Finished</span>
       </div>
     </div>
@@ -313,8 +313,8 @@ function FixtureLegend() {
 // Reusable across DefaultFixtures and SearchResults.
 function RefreshBar({ timeAgoText, loading, onRefresh }) {
   return (
-    <div className="flex items-center justify-between mb-4 bg-gray-700 rounded-lg px-4 py-2">
-      <div className="text-sm text-gray-400">
+    <div className="flex items-center justify-between mb-4 bg-[var(--bg-tertiary)] rounded-lg px-4 py-2">
+      <div className="text-sm text-[var(--text-muted)]">
         {timeAgoText && (
           <span className="flex items-center gap-1">
             <AppIcon name="clock" size="sm" /> Last updated: <span className="font-medium">{timeAgoText}</span>
@@ -325,18 +325,16 @@ function RefreshBar({ timeAgoText, loading, onRefresh }) {
       <button
         onClick={onRefresh}
         disabled={loading}
-        className="flex items-center space-x-2 px-3 py-1.5 border border-amber-500 text-amber-500
-                   rounded-md text-sm font-medium hover:bg-amber-500/10
-                   disabled:border-gray-500 disabled:text-gray-500 disabled:cursor-not-allowed transition-colors"
+        className="btn btn-secondary text-sm disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? (
           <>
-            <span className="w-4 h-4 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></span>
+            <span className="w-4 h-4 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin"></span>
             <span>Refreshing...</span>
           </>
         ) : (
           <>
-            <AppIcon name="refresh" size="md" className="text-amber-500" />
+            <AppIcon name="refresh" size="md" className="text-[var(--accent)]" />
             <span>Refresh</span>
           </>
         )}
@@ -433,23 +431,23 @@ function FixtureCard({ fixture, timezone, temperatureUnit }) {
     <Link
       to={`/fixtures/${fixture.id}`}
       className={`
-        block bg-gray-800 rounded-lg shadow-md p-4 
+        block glass p-4
         hover:shadow-lg transition-shadow cursor-pointer
-        ${isLive ? 'border-l-4 border-l-green-500' : ''}
-        ${isFinished ? 'border-l-4 border-l-gray-400' : ''}
+        ${isLive ? 'border-l-4 border-l-[var(--success)]' : ''}
+        ${isFinished ? 'border-l-4 border-l-[var(--text-muted)]' : ''}
       `}
     >
-      <div className="text-xs text-gray-400 mb-2 flex items-center justify-between">
+      <div className="text-xs text-[var(--text-muted)] mb-2 flex items-center justify-between">
         <span className="font-medium">
           {fixture.league?.name || getLeagueName(fixture.league_id)}
         </span>
         {isLive && (
-          <span className="bg-green-500 text-white px-2 py-0.5 rounded text-xs font-bold animate-pulse">
+          <span className="bg-[var(--success)] text-white px-2 py-0.5 rounded text-xs font-bold animate-pulse">
             LIVE
           </span>
         )}
         {isFinished && (
-          <span className="bg-gray-400 text-white px-2 py-0.5 rounded text-xs font-bold">
+          <span className="bg-[var(--text-muted)] text-white px-2 py-0.5 rounded text-xs font-bold">
             FT
           </span>
         )}
@@ -474,29 +472,29 @@ function FixtureCard({ fixture, timezone, temperatureUnit }) {
         <div className="px-2 sm:px-6 text-center min-w-[70px] sm:min-w-[120px] shrink-0">
           {score ? (
             <div>
-              <div className={`text-lg sm:text-xl font-bold ${isLive ? 'text-green-600' : ''}`}>
+              <div className={`text-lg sm:text-xl font-bold ${isLive ? 'text-[var(--success)]' : ''}`}>
                 {score}
               </div>
               {/* State indicator */}
-              <div className="text-xs text-gray-400 mt-1">
+              <div className="text-xs text-[var(--text-muted)] mt-1">
                 {isAfterPenalties ? 'P' : isAfterExtraTime ? 'AET' : isFinished ? 'FT' : isLive ? formatMatchStateDisplay(matchState) : 'Scheduled'}
               </div>
               {/* Penalty score and winner (only for penalty shootout wins) */}
               {isAfterPenalties && penaltyScore && (
-                <div className="text-xs text-gray-400 mt-1">
+                <div className="text-xs text-[var(--text-muted)] mt-1">
                   <div className="font-medium">({penaltyScore.home}-{penaltyScore.away})</div>
                   {penaltyWinnerName && (
-                    <div className="text-gray-400 mt-0.5">{penaltyWinnerName} wins on penalties</div>
+                    <div className="text-[var(--text-muted)] mt-0.5">{penaltyWinnerName} wins on penalties</div>
                   )}
                 </div>
               )}
             </div>
           ) : (
             <div>
-              <div className="text-base sm:text-lg font-medium text-gray-300">
+              <div className="text-base sm:text-lg font-medium text-[var(--text-secondary)]">
                 {formatTimeUtil(fixture.starting_at, timezone)}
               </div>
-              <div className="text-xs text-gray-400 mt-1">Scheduled</div>
+              <div className="text-xs text-[var(--text-muted)] mt-1">Scheduled</div>
             </div>
           )}
         </div>
@@ -518,16 +516,16 @@ function FixtureCard({ fixture, timezone, temperatureUnit }) {
 
       {/* Venue */}
       {fixture.venue?.name && (
-        <div className="mt-2 text-xs text-gray-400 text-center flex items-center justify-center gap-1">
+        <div className="mt-2 text-xs text-[var(--text-muted)] text-center flex items-center justify-center gap-1">
           <AppIcon name="location" size="xs" /> {fixture.venue.name}
         </div>
       )}
 
       {/* Weather - below venue */}
       {weather && (
-        <div className="mt-1 text-sm text-gray-400 text-center flex items-center justify-center space-x-2">
+        <div className="mt-1 text-sm text-[var(--text-muted)] text-center flex items-center justify-center space-x-2">
           {weather.iconUrl && (
-            <div className="bg-gradient-to-b from-sky-100 to-slate-200 rounded-full p-1 shadow-sm">
+            <div className="bg-[var(--bg-tertiary)] rounded-full p-1 shadow-sm">
               <img src={weather.iconUrl} alt={weather.label} className="w-8 h-8" />
             </div>
           )}
@@ -535,7 +533,7 @@ function FixtureCard({ fixture, timezone, temperatureUnit }) {
         </div>
       )}
 
-      <div className="mt-2 text-xs text-amber-500 text-center">
+      <div className="mt-2 text-xs text-[var(--accent)] text-center">
         Click for details, odds &amp; H2H →
       </div>
     </Link>
@@ -637,21 +635,20 @@ function TeamAutocomplete({ selectedTeam, onSelectTeam, disabled }) {
           onFocus={() => suggestions.length > 0 && setShowDropdown(true)}
           placeholder="Type team name (e.g., Man, Liv, Ars...)"
           disabled={disabled}
-          className={`w-full px-4 py-2 border rounded-md 
-                     focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent
-                     ${selectedTeam ? 'border-green-500 bg-green-900/30' : 'border-gray-600'}
-                     ${disabled ? 'bg-gray-600 cursor-not-allowed' : ''}`}
+          className={`input
+                     ${selectedTeam ? 'border-[var(--success)] bg-[var(--success-muted)]' : ''}
+                     ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
         />
         
         <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center space-x-2">
           {loading && (
-            <div className="w-4 h-4 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-4 h-4 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin"></div>
           )}
           {selectedTeam && !disabled && (
             <button
               type="button"
               onClick={handleClear}
-              className="text-gray-400 hover:text-gray-200"
+              className="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             >
               ✕
             </button>
@@ -660,7 +657,7 @@ function TeamAutocomplete({ selectedTeam, onSelectTeam, disabled }) {
       </div>
 
       {selectedTeam && (
-        <div className="mt-1 text-xs text-green-600 flex items-center space-x-1">
+        <div className="mt-1 text-xs text-[var(--success)] flex items-center space-x-1">
           <span>Selected:</span>
           <span className="font-medium">{selectedTeam.name}</span>
           {selectedTeam.image_path && (
@@ -676,14 +673,14 @@ function TeamAutocomplete({ selectedTeam, onSelectTeam, disabled }) {
       {showDropdown && suggestions.length > 0 && (
         <div 
           ref={dropdownRef}
-          className="absolute z-20 w-full mt-1 bg-gray-800 border border-gray-600 rounded-md shadow-lg max-h-60 overflow-y-auto"
+          className="absolute z-20 w-full mt-1 bg-[var(--bg-secondary)] border border-[var(--glass-border)] rounded-md shadow-lg max-h-60 overflow-y-auto"
         >
           {suggestions.map((team) => (
             <button
               key={team.id}
               type="button"
               onClick={() => handleSelect(team)}
-              className="w-full px-4 py-2 text-left hover:bg-gray-700 flex items-center space-x-3 border-b last:border-b-0"
+              className="w-full px-4 py-2 text-left hover:bg-[var(--bg-tertiary)] flex items-center space-x-3 border-b last:border-b-0"
             >
               {team.image_path && (
                 <img 
@@ -693,9 +690,9 @@ function TeamAutocomplete({ selectedTeam, onSelectTeam, disabled }) {
                 />
               )}
               <div>
-                <div className="font-medium text-gray-100">{team.name}</div>
+                <div className="font-medium text-[var(--text-primary)]">{team.name}</div>
                 {team.country?.name && (
-                  <div className="text-xs text-gray-400">{team.country.name}</div>
+                  <div className="text-xs text-[var(--text-muted)]">{team.country.name}</div>
                 )}
               </div>
             </button>
@@ -704,7 +701,7 @@ function TeamAutocomplete({ selectedTeam, onSelectTeam, disabled }) {
       )}
 
       {showDropdown && suggestions.length === 0 && query.length >= 2 && !loading && (
-        <div className="absolute z-20 w-full mt-1 bg-gray-800 border border-gray-600 rounded-md shadow-lg p-3 text-sm text-gray-400">
+        <div className="absolute z-20 w-full mt-1 bg-[var(--bg-secondary)] border border-[var(--glass-border)] rounded-md shadow-lg p-3 text-sm text-[var(--text-muted)]">
           No teams found matching "{query}"
         </div>
       )}
@@ -1039,18 +1036,17 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
   // RENDER
   // ============================================
   return (
-    <div className="bg-gray-800 rounded-lg shadow-md p-4 mb-6">
+    <div className="glass p-4 mb-6">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-gray-100 flex items-center gap-2">
-          <AppIcon name="search" size="lg" className="text-gray-400" />
+        <h2 className="text-lg font-semibold text-[var(--text-primary)] flex items-center gap-2">
+          <AppIcon name="search" size="lg" className="text-[var(--text-muted)]" />
           <span>Search Fixtures</span>
         </h2>
         
         {isSearchActive && (
           <button
             onClick={handleClear}
-            className="px-3 py-1 bg-gray-600 text-gray-200 rounded-md text-sm font-medium
-                       hover:bg-gray-500 transition-colors"
+            className="btn btn-ghost text-sm"
           >
             ✕ Clear &amp; Show Default
           </button>
@@ -1063,8 +1059,8 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
           onClick={() => setSearchMode('team')}
           className={`px-4 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-2
             ${searchMode === 'team'
-              ? 'bg-gray-700 text-amber-400 ring-2 ring-amber-500'
-              : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+              ? 'bg-[var(--bg-tertiary)] text-[var(--accent-hover)] ring-2 ring-[var(--accent)]'
+              : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]'
             }`}
         >
           <AppIcon name="team" size="sm" /> By Team
@@ -1073,8 +1069,8 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
           onClick={() => setSearchMode('competition')}
           className={`px-4 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-2
             ${searchMode === 'competition'
-              ? 'bg-gray-700 text-amber-400 ring-2 ring-amber-500'
-              : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+              ? 'bg-[var(--bg-tertiary)] text-[var(--accent-hover)] ring-2 ring-[var(--accent)]'
+              : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]'
             }`}
         >
           <AppIcon name="trophy" size="sm" /> By Competition
@@ -1083,8 +1079,8 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
           onClick={() => setSearchMode('date')}
           className={`px-4 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-2
             ${searchMode === 'date'
-              ? 'bg-gray-700 text-amber-400 ring-2 ring-amber-500'
-              : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+              ? 'bg-[var(--bg-tertiary)] text-[var(--accent-hover)] ring-2 ring-[var(--accent)]'
+              : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)]'
             }`}
         >
           <AppIcon name="calendar" size="sm" /> By Date
@@ -1097,7 +1093,7 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
       {searchMode === 'team' && (
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
               Team
             </label>
             <TeamAutocomplete
@@ -1105,7 +1101,7 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
               onSelectTeam={setSelectedTeam}
               disabled={teamSearchLoading}
             />
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
               Start typing to see matching teams. Select a team, then choose how to search.
             </p>
           </div>
@@ -1119,10 +1115,10 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
                 value="upcoming"
                 checked={searchType === 'upcoming'}
                 onChange={() => setSearchType('upcoming')}
-                className="text-amber-500 focus:ring-amber-500"
+                className="text-[var(--accent)] focus:ring-[var(--accent)]"
                 disabled={teamSearchLoading}
               />
-              <span className="text-sm text-gray-300">Upcoming</span>
+              <span className="text-sm text-[var(--text-secondary)]">Upcoming</span>
             </label>
 
             <label className="flex items-center space-x-2 cursor-pointer">
@@ -1132,10 +1128,10 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
                 value="dateRange"
                 checked={searchType === 'dateRange'}
                 onChange={() => setSearchType('dateRange')}
-                className="text-amber-500 focus:ring-amber-500"
+                className="text-[var(--accent)] focus:ring-[var(--accent)]"
                 disabled={teamSearchLoading}
               />
-              <span className="text-sm text-gray-300">Custom Date Range</span>
+              <span className="text-sm text-[var(--text-secondary)]">Custom Date Range</span>
             </label>
 
             <label className="flex items-center space-x-2 cursor-pointer">
@@ -1145,24 +1141,23 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
                 value="historical"
                 checked={searchType === 'historical'}
                 onChange={() => setSearchType('historical')}
-                className="text-amber-500 focus:ring-amber-500"
+                className="text-[var(--accent)] focus:ring-[var(--accent)]"
                 disabled={teamSearchLoading}
               />
-              <span className="text-sm text-gray-300">Historical Seasons</span>
+              <span className="text-sm text-[var(--text-secondary)]">Historical Seasons</span>
             </label>
           </div>
 
           {/* Season Selector (for historical) */}
           {searchType === 'historical' && (
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
                 Season
               </label>
               <select
                 value={selectedSeason}
                 onChange={(e) => setSelectedSeason(e.target.value)}
-                className="px-3 py-2 border border-gray-600 rounded-md text-sm
-                           focus:outline-none focus:ring-2 focus:ring-amber-500 bg-gray-800"
+                className="input text-sm"
                 disabled={teamSearchLoading}
               >
                 {SEASON_OPTIONS.map(option => (
@@ -1179,35 +1174,33 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
             <div className="space-y-2">
               <div className="flex space-x-4">
                 <div className="flex-1">
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
                     Start Date
                   </label>
                   <input
                     type="date"
                     value={teamStartDate}
                     onChange={(e) => setTeamStartDate(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-600 rounded-md
-                               focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="input"
                     disabled={teamSearchLoading}
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
                     End Date
                   </label>
                   <input
                     type="date"
                     value={teamEndDate}
                     onChange={(e) => setTeamEndDate(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-600 rounded-md
-                               focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="input"
                     disabled={teamSearchLoading}
                   />
                 </div>
               </div>
 
               {teamStartDate && teamEndDate && (
-                <div className={`text-sm ${isTeamDateRangeValid ? 'text-gray-400' : 'text-red-400'}`}>
+                <div className={`text-sm ${isTeamDateRangeValid ? 'text-[var(--text-muted)]' : 'text-[var(--danger)]'}`}>
                   {isTeamDateRangeValid
                     ? `${teamDateRangeDays} days selected`
                     : teamDateRangeDays > MAX_TEAM_DATE_RANGE_DAYS
@@ -1223,27 +1216,25 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
           <button
             onClick={handleTeamSearch}
             disabled={!selectedTeam || teamSearchLoading || (searchType === 'dateRange' && !isTeamDateRangeValid)}
-            className="w-full px-6 py-2 bg-amber-500 text-gray-900 rounded-md font-medium
-                       hover:bg-amber-600 disabled:bg-gray-400 disabled:cursor-not-allowed
-                       transition-colors"
+            className="btn btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {teamSearchLoading ? 'Searching...' : 'Search Fixtures'}
           </button>
 
           {/* Contextual hint based on search type */}
           {searchType === 'upcoming' && (
-            <p className="text-xs text-gray-400 text-center">
+            <p className="text-xs text-[var(--text-muted)] text-center">
               Shows all scheduled fixtures for the next 100 days
             </p>
           )}
           {searchType === 'dateRange' && (
-            <p className="text-xs text-gray-400 text-center">
+            <p className="text-xs text-[var(--text-muted)] text-center">
               Search any date range up to 100 days
             </p>
           )}
 
           {loadingProgress && (
-            <div className="text-sm text-amber-500 bg-gray-700 p-2 rounded-md animate-pulse">
+            <div className="text-sm text-[var(--accent)] bg-[var(--bg-tertiary)] p-2 rounded-md animate-pulse">
               ⏳ {loadingProgress}
             </div>
           )}
@@ -1257,12 +1248,12 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
         <div className="space-y-4">
           {/* Competition Selection */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
               Select Competition
             </label>
             {leaguesLoading ? (
               <div className="flex justify-center py-8">
-                <div className="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-8 h-8 border-4 border-[var(--accent)] border-t-transparent rounded-full animate-spin"></div>
               </div>
             ) : (
               <div className="grid grid-cols-3 gap-4">
@@ -1341,10 +1332,10 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
                 value="upcoming"
                 checked={competitionSearchType === 'upcoming'}
                 onChange={() => setCompetitionSearchType('upcoming')}
-                className="text-amber-500 focus:ring-amber-500"
+                className="text-[var(--accent)] focus:ring-[var(--accent)]"
                 disabled={competitionSearchLoading}
               />
-              <span className="text-sm text-gray-300">Upcoming (next 30 days)</span>
+              <span className="text-sm text-[var(--text-secondary)]">Upcoming (next 30 days)</span>
             </label>
             
             <label className="flex items-center space-x-2 cursor-pointer">
@@ -1354,10 +1345,10 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
                 value="dateRange"
                 checked={competitionSearchType === 'dateRange'}
                 onChange={() => setCompetitionSearchType('dateRange')}
-                className="text-amber-500 focus:ring-amber-500"
+                className="text-[var(--accent)] focus:ring-[var(--accent)]"
                 disabled={competitionSearchLoading}
               />
-              <span className="text-sm text-gray-300">Custom Date Range (max {MAX_DATE_RANGE_DAYS} days)</span>
+              <span className="text-sm text-[var(--text-secondary)]">Custom Date Range (max {MAX_DATE_RANGE_DAYS} days)</span>
             </label>
           </div>
           
@@ -1366,35 +1357,33 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
             <div className="space-y-2">
               <div className="flex space-x-4">
                 <div className="flex-1">
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
                     Start Date
                   </label>
                   <input
                     type="date"
                     value={competitionStartDate}
                     onChange={(e) => setCompetitionStartDate(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-600 rounded-md
-                               focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="input"
                     disabled={competitionSearchLoading}
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
                     End Date
                   </label>
                   <input
                     type="date"
                     value={competitionEndDate}
                     onChange={(e) => setCompetitionEndDate(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-600 rounded-md
-                               focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="input"
                     disabled={competitionSearchLoading}
                   />
                 </div>
               </div>
               
               {competitionStartDate && competitionEndDate && (
-                <div className={`text-sm ${isCompetitionDateRangeValid ? 'text-gray-400' : 'text-red-400'}`}>
+                <div className={`text-sm ${isCompetitionDateRangeValid ? 'text-[var(--text-muted)]' : 'text-[var(--danger)]'}`}>
                   {isCompetitionDateRangeValid 
                     ? `${competitionDateRangeDays} days selected`
                     : competitionDateRangeDays > MAX_DATE_RANGE_DAYS
@@ -1414,9 +1403,7 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
               competitionSearchLoading || 
               (competitionSearchType === 'dateRange' && !isCompetitionDateRangeValid)
             }
-            className="w-full px-6 py-2 bg-amber-500 text-gray-900 rounded-md font-medium
-                       hover:bg-amber-600 disabled:bg-gray-400 disabled:cursor-not-allowed
-                       transition-colors"
+            className="btn btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {competitionSearchLoading ? 'Searching...' : 'Search Fixtures'}
           </button>
@@ -1437,10 +1424,10 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
                 value="single"
                 checked={dateSearchType === 'single'}
                 onChange={() => setDateSearchType('single')}
-                className="text-amber-500 focus:ring-amber-500"
+                className="text-[var(--accent)] focus:ring-[var(--accent)]"
                 disabled={dateSearchLoading}
               />
-              <span className="text-sm text-gray-300">Single Date</span>
+              <span className="text-sm text-[var(--text-secondary)]">Single Date</span>
             </label>
             
             <label className="flex items-center space-x-2 cursor-pointer">
@@ -1450,25 +1437,24 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
                 value="range"
                 checked={dateSearchType === 'range'}
                 onChange={() => setDateSearchType('range')}
-                className="text-amber-500 focus:ring-amber-500"
+                className="text-[var(--accent)] focus:ring-[var(--accent)]"
                 disabled={dateSearchLoading}
               />
-              <span className="text-sm text-gray-300">Date Range (max {MAX_DATE_RANGE_DAYS} days)</span>
+              <span className="text-sm text-[var(--text-secondary)]">Date Range (max {MAX_DATE_RANGE_DAYS} days)</span>
             </label>
           </div>
           
           {/* Single Date Input */}
           {dateSearchType === 'single' && (
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1">
+              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
                 Select Date
               </label>
               <input
                 type="date"
                 value={searchDate}
                 onChange={(e) => setSearchDate(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-600 rounded-md 
-                           focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                className="input"
                 disabled={dateSearchLoading}
               />
             </div>
@@ -1479,28 +1465,26 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
             <div className="space-y-2">
               <div className="flex space-x-4">
                 <div className="flex-1">
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
                     Start Date
                   </label>
                   <input
                     type="date"
                     value={dateRangeStart}
                     onChange={(e) => setDateRangeStart(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-600 rounded-md
-                               focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="input"
                     disabled={dateSearchLoading}
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="block text-sm font-medium text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1">
                     End Date
                   </label>
                   <input
                     type="date"
                     value={dateRangeEnd}
                     onChange={(e) => setDateRangeEnd(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-600 rounded-md
-                               focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="input"
                     disabled={dateSearchLoading}
                   />
                 </div>
@@ -1508,7 +1492,7 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
               
               {/* Date range validation message */}
               {dateRangeStart && dateRangeEnd && (
-                <div className={`text-sm ${isGeneralDateRangeValid ? 'text-gray-400' : 'text-red-400'}`}>
+                <div className={`text-sm ${isGeneralDateRangeValid ? 'text-[var(--text-muted)]' : 'text-[var(--danger)]'}`}>
                   {isGeneralDateRangeValid 
                     ? `${generalDateRangeDays} days selected`
                     : generalDateRangeDays > MAX_DATE_RANGE_DAYS
@@ -1528,9 +1512,7 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
               (dateSearchType === 'single' && !searchDate) ||
               (dateSearchType === 'range' && !isGeneralDateRangeValid)
             }
-            className="w-full px-6 py-2 bg-amber-500 text-gray-900 rounded-md font-medium
-                       hover:bg-amber-600 disabled:bg-gray-400 disabled:cursor-not-allowed
-                       transition-colors"
+            className="btn btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {dateSearchLoading ? 'Searching...' : 'Search Fixtures'}
           </button>
@@ -1539,14 +1521,14 @@ function SearchPanel({ onSearchResults, onClearSearch, isSearchActive }) {
 
       {/* Error Message */}
       {searchError && (
-        <div className="mt-3 text-red-600 text-sm bg-red-50 p-3 rounded-md">
+        <div className="mt-3 text-[var(--danger)] text-sm bg-[var(--danger-muted)] p-3 rounded-md">
           {searchError}
         </div>
       )}
 
       {/* Helper Text (not shown for team mode - has its own helper) */}
       {searchMode !== 'team' && (
-        <p className="mt-3 text-xs text-gray-400">
+        <p className="mt-3 text-xs text-[var(--text-muted)]">
           {searchMode === 'competition'
             ? 'Select a competition to view upcoming fixtures or search by date range.'
             : dateSearchType === 'single'
@@ -1606,14 +1588,14 @@ function SearchResults({ searchData, onClear, loading, timeAgoText, onRefresh, t
     <div>
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-xl font-bold text-gray-100">
+          <h2 className="text-xl font-bold text-[var(--text-primary)]">
             {getHeaderText()}
           </h2>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-sm text-[var(--text-muted)] mt-1">
             {fixtures.length} {fixtures.length === 1 ? 'fixture' : 'fixtures'} found
             {type === 'team' && teamId && (
               <span className="ml-2">
-                • <Link to={`/teams/${teamId}`} className="text-amber-500 hover:underline">
+                • <Link to={`/teams/${teamId}`} className="text-[var(--accent)] hover:underline">
                   View team page →
                 </Link>
               </span>
@@ -1622,8 +1604,7 @@ function SearchResults({ searchData, onClear, loading, timeAgoText, onRefresh, t
         </div>
         <button
           onClick={onClear}
-          className="px-4 py-2 bg-gray-600 text-gray-200 rounded-md text-sm font-medium
-                     hover:bg-gray-500 transition-colors"
+          className="btn btn-ghost text-sm"
         >
           ✕ Clear Search
         </button>
@@ -1642,12 +1623,12 @@ function SearchResults({ searchData, onClear, loading, timeAgoText, onRefresh, t
       )}
 
       {fixtures.length === 0 ? (
-        <div className="bg-gray-700 rounded-lg p-8 text-center">
-          <div className="text-gray-400 text-5xl mb-4">🔍</div>
-          <h3 className="text-xl font-semibold text-gray-200 mb-2">
+        <div className="glass p-8 text-center">
+          <div className="text-[var(--text-muted)] text-5xl mb-4">🔍</div>
+          <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-2">
             No Fixtures Found
           </h3>
-          <p className="text-gray-400">
+          <p className="text-[var(--text-muted)]">
             {type === 'team'
               ? `No Premier League, FA Cup, or Carabao Cup fixtures found for ${query} in this time period.`
               : type === 'competition'
@@ -1661,9 +1642,10 @@ function SearchResults({ searchData, onClear, loading, timeAgoText, onRefresh, t
           {groupedFixtures.map(({ date, fixtures: dayFixtures }) => (
             <div key={date}>
               <div className={`sticky top-0 px-4 py-2 rounded-md mb-3 z-10
-                ${isHistorical ? 'bg-amber-100' : 'bg-amber-900/30'}`}
+                ${isHistorical ? 'bg-[var(--warning-muted)]' : 'bg-[var(--accent-muted)]'}`}
+                style={{ fontFamily: 'var(--font-display)' }}
               >
-                <h3 className={`font-semibold ${isHistorical ? 'text-amber-800' : 'text-amber-400'}`}>
+                <h3 className={`font-semibold ${isHistorical ? 'text-[var(--accent)]' : 'text-[var(--accent-hover)]'}`}>
                   {formatDateOnly(date, dateFormat)}
                 </h3>
               </div>
@@ -1690,14 +1672,14 @@ function DefaultFixtures({ fixtures, loading, error, dateRange, timeAgoText, onR
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-bold text-gray-100 flex items-center gap-2">
+        <h2 className="text-xl font-bold text-[var(--text-primary)] flex items-center gap-2">
           <AppIcon name="calendar" size="lg" /> Fixture List
         </h2>
         
         {dateRange.startDate && dateRange.endDate && (
-          <div className="text-sm text-gray-400 text-right">
+          <div className="text-sm text-[var(--text-muted)] text-right">
             <div>{formatDateOnly(dateRange.startDate, dateFormat)}</div>
-            <div className="text-gray-400">to</div>
+            <div className="text-[var(--text-muted)]">to</div>
             <div>{formatDateOnly(dateRange.endDate, dateFormat)}</div>
           </div>
         )}
@@ -1712,22 +1694,22 @@ function DefaultFixtures({ fixtures, loading, error, dateRange, timeAgoText, onR
       />
 
       {error && (
-        <div className="bg-red-900/30 text-red-400 p-4 rounded-md">
+        <div className="bg-[var(--danger-muted)] text-[var(--danger)] p-4 rounded-md">
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="text-center py-12 text-gray-400">
+        <div className="text-center py-12 text-[var(--text-muted)]">
           Loading fixtures...
         </div>
       ) : groupedFixtures.length === 0 ? (
-        <div className="bg-gray-700 rounded-lg p-8 text-center">
-          <div className="text-gray-400 mb-4"><AppIcon name="calendar" size="3xl" /></div>
-          <h2 className="text-xl font-semibold text-gray-200 mb-2">
+        <div className="glass p-8 text-center">
+          <div className="text-[var(--text-muted)] mb-4"><AppIcon name="calendar" size="3xl" /></div>
+          <h2 className="text-xl font-semibold text-[var(--text-primary)] mb-2">
             No Upcoming Fixtures
           </h2>
-          <p className="text-gray-400">
+          <p className="text-[var(--text-muted)]">
             No Premier League, FA Cup, or Carabao Cup fixtures before{' '}
             <span className="font-medium">{formatDateOnly(dateRange.endDate, dateFormat)}</span>.
           </p>
@@ -1736,8 +1718,8 @@ function DefaultFixtures({ fixtures, loading, error, dateRange, timeAgoText, onR
         <div className="space-y-8">
           {groupedFixtures.map(({ date, fixtures: dayFixtures }) => (
             <div key={date}>
-              <div className="sticky top-0 bg-gray-700 px-4 py-2 rounded-md mb-3 z-10">
-                <h3 className="font-semibold text-gray-200">
+              <div className="sticky top-0 bg-[var(--bg-tertiary)] px-4 py-2 rounded-md mb-3 z-10" style={{ fontFamily: 'var(--font-display)' }}>
+                <h3 className="font-semibold text-[var(--text-primary)]">
                   {formatDateOnly(date, dateFormat)}
                 </h3>
               </div>
@@ -2066,8 +2048,8 @@ const Fixtures = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-100">Fixtures</h1>
-        <p className="text-sm text-gray-400 mt-1">
+        <h1 className="text-2xl font-bold text-[var(--text-primary)]" style={{ fontFamily: 'var(--font-display)' }}>Fixtures</h1>
+        <p className="text-sm text-[var(--text-muted)] mt-1">
           Premier League, FA Cup &amp; Carabao Cup
         </p>
       </div>

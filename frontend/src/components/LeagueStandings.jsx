@@ -269,9 +269,9 @@ const LeagueStandings = ({
 
     // Build row className - use box-shadow for consistent mobile border rendering
     const rowClasses = [
-      'hover:bg-gray-700',
-      isChampionsLeague ? 'border-l-4 border-l-blue-500' : '',
-      isRelegation ? 'border-l-4 border-l-red-500' : ''
+      'hover:bg-[var(--bg-tertiary)]',
+      isChampionsLeague ? 'border-l-4 border-l-[var(--accent)]' : '',
+      isRelegation ? 'border-l-4 border-l-[var(--danger)]' : ''
     ].filter(Boolean).join(' ');
 
     // Get values for combined mobile columns
@@ -285,10 +285,10 @@ const LeagueStandings = ({
       <tr
         key={row.participant_id}
         className={rowClasses}
-        style={{ boxShadow: 'inset 0 -1px 0 0 #374151' }}
+        style={{ boxShadow: 'inset 0 -1px 0 0 var(--glass-border)' }}
       >
         {/* Position */}
-        <td className="px-1 md:px-4 py-2 md:py-3 text-xs md:text-sm font-medium text-gray-100">
+        <td className="px-1 md:px-4 py-2 md:py-3 text-xs md:text-sm font-medium text-[var(--text-primary)]">
           {displayPosition}
         </td>
 
@@ -296,7 +296,7 @@ const LeagueStandings = ({
         <td className="px-1 md:px-4 py-2 md:py-3">
           <Link
             to={`/teams/${row.participant_id}`}
-            className="flex items-center space-x-1 md:space-x-3 text-gray-100 hover:text-amber-400"
+            className="flex items-center space-x-1 md:space-x-3 text-[var(--text-primary)] hover:text-[var(--accent-hover)]"
           >
             {row.participant?.image_path && (
               <img
@@ -312,52 +312,52 @@ const LeagueStandings = ({
         </td>
 
         {/* Played */}
-        <td className="px-1 md:px-4 py-2 md:py-3 text-center text-[11px] md:text-sm text-gray-300">
+        <td className="px-1 md:px-4 py-2 md:py-3 text-center text-[11px] md:text-sm text-[var(--text-secondary)]">
           {getStatValue(row.details, playedId)}
         </td>
 
         {/* Mobile: Combined W-D-L */}
-        <td className="md:hidden px-1 py-2 text-center text-[11px] text-gray-300">
+        <td className="md:hidden px-1 py-2 text-center text-[11px] text-[var(--text-secondary)]">
           {won}-{drawn}-{lost}
         </td>
 
         {/* Desktop: Won */}
-        <td className="hidden md:table-cell px-4 py-3 text-center text-sm text-gray-300">
+        <td className="hidden md:table-cell px-4 py-3 text-center text-sm text-[var(--text-secondary)]">
           {won}
         </td>
 
         {/* Desktop: Drawn */}
-        <td className="hidden md:table-cell px-4 py-3 text-center text-sm text-gray-300">
+        <td className="hidden md:table-cell px-4 py-3 text-center text-sm text-[var(--text-secondary)]">
           {drawn}
         </td>
 
         {/* Desktop: Lost */}
-        <td className="hidden md:table-cell px-4 py-3 text-center text-sm text-gray-300">
+        <td className="hidden md:table-cell px-4 py-3 text-center text-sm text-[var(--text-secondary)]">
           {lost}
         </td>
 
         {/* Mobile: Combined GF-GA */}
-        <td className="md:hidden px-1 py-2 text-center text-[11px] text-gray-300">
+        <td className="md:hidden px-1 py-2 text-center text-[11px] text-[var(--text-secondary)]">
           {goalsFor}-{goalsAgainst}
         </td>
 
         {/* Desktop: Goals For */}
-        <td className="hidden md:table-cell px-4 py-3 text-center text-sm text-gray-300">
+        <td className="hidden md:table-cell px-4 py-3 text-center text-sm text-[var(--text-secondary)]">
           {goalsFor}
         </td>
 
         {/* Desktop: Goals Against */}
-        <td className="hidden md:table-cell px-4 py-3 text-center text-sm text-gray-300">
+        <td className="hidden md:table-cell px-4 py-3 text-center text-sm text-[var(--text-secondary)]">
           {goalsAgainst}
         </td>
 
         {/* Goal Difference */}
-        <td className="px-1 md:px-4 py-2 md:py-3 text-center text-[11px] md:text-sm text-gray-300">
+        <td className="px-1 md:px-4 py-2 md:py-3 text-center text-[11px] md:text-sm text-[var(--text-secondary)]">
           {gd}
         </td>
 
         {/* Points */}
-        <td className="px-1 md:px-4 py-2 md:py-3 text-center text-[11px] md:text-sm font-bold text-gray-100">
+        <td className="px-1 md:px-4 py-2 md:py-3 text-center text-[11px] md:text-sm font-bold text-[var(--text-primary)]">
           {pointsValue}
         </td>
 
@@ -385,7 +385,7 @@ const LeagueStandings = ({
                     </span>
                   ))
               ) : (
-                <span className="text-gray-400 text-xs md:text-sm">-</span>
+                <span className="text-[var(--text-muted)] text-xs md:text-sm">-</span>
               )}
             </div>
           </td>
@@ -401,7 +401,7 @@ const LeagueStandings = ({
   // RENDER
   // ============================================
   return (
-    <div className="bg-gray-800 rounded-lg shadow-md overflow-hidden">
+    <div className="glass rounded-lg shadow-md overflow-hidden">
       {/* Header with Season Selector */}
       {/* Mobile: Stack vertically, Desktop: Side by side */}
       <div className="px-4 py-4 bg-gradient-to-r from-purple-700 to-purple-900
@@ -458,45 +458,45 @@ const LeagueStandings = ({
       {/* ============================================ */}
       {/* TABLE VIEW TABS (Overall / Home / Away) */}
       {/* ============================================ */}
-      <div className="flex border-b border-gray-700">
+      <div className="flex border-b border-[var(--glass-border)]">
         <button
           onClick={() => setTableView('overall')}
           className={`flex-1 px-4 py-3 text-sm font-medium transition-colors flex items-center justify-center gap-2
             ${tableView === 'overall'
-              ? 'text-purple-400 border-b-2 border-purple-400 bg-purple-900/30'
-              : 'text-gray-400 hover:text-gray-200 hover:bg-gray-700'
+              ? 'text-[var(--accent)] border-b-2 border-[var(--accent)] bg-[var(--accent-muted)]'
+              : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]'
             }`}
         >
-          <AppIcon name="overall" size="md" className={tableView === 'overall' ? 'text-purple-400' : 'text-gray-400'} />
+          <AppIcon name="overall" size="md" className={tableView === 'overall' ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'} />
           Overall
         </button>
         <button
           onClick={() => setTableView('home')}
           className={`flex-1 px-4 py-3 text-sm font-medium transition-colors flex items-center justify-center gap-2
             ${tableView === 'home'
-              ? 'text-green-400 border-b-2 border-green-400 bg-green-900/30'
-              : 'text-gray-400 hover:text-gray-200 hover:bg-gray-700'
+              ? 'text-[var(--success)] border-b-2 border-[var(--success)] bg-[var(--success-muted)]'
+              : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]'
             }`}
         >
-          <AppIcon name="home" size="md" className={tableView === 'home' ? 'text-green-400' : 'text-gray-400'} />
+          <AppIcon name="home" size="md" className={tableView === 'home' ? 'text-[var(--success)]' : 'text-[var(--text-muted)]'} />
           Home
         </button>
         <button
           onClick={() => setTableView('away')}
           className={`flex-1 px-4 py-3 text-sm font-medium transition-colors flex items-center justify-center gap-2
             ${tableView === 'away'
-              ? 'text-blue-400 border-b-2 border-blue-400 bg-blue-900/30'
-              : 'text-gray-400 hover:text-gray-200 hover:bg-gray-700'
+              ? 'text-[var(--accent)] border-b-2 border-[var(--accent)] bg-[var(--accent-muted)]'
+              : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]'
             }`}
         >
-          <AppIcon name="away" size="md" className={tableView === 'away' ? 'text-blue-400' : 'text-gray-400'} />
+          <AppIcon name="away" size="md" className={tableView === 'away' ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'} />
           Away
         </button>
       </div>
 
       {/* Error Message */}
       {error && (
-        <div className="bg-red-900/30 text-red-400 p-3 border-b border-gray-700">
+        <div className="bg-[var(--danger-muted)] text-[var(--danger)] p-3 border-b border-[var(--glass-border)]">
           {error}
         </div>
       )}
@@ -508,18 +508,18 @@ const LeagueStandings = ({
         - OR standings are actively being fetched
       */}
       {seasonsLoading || standingsLoading ? (
-        <div className="text-center py-12 text-gray-400">
+        <div className="text-center py-12 text-[var(--text-muted)]">
           Loading standings...
         </div>
       ) : sortedStandings.length === 0 ? (
-        <div className="text-center py-12 text-gray-400">
+        <div className="text-center py-12 text-[var(--text-muted)]">
           No standings available for this season.
         </div>
       ) : (
         /* Standings Table */
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-700 text-sm text-gray-400">
+            <thead className="table-header bg-[var(--bg-tertiary)] text-sm text-[var(--text-muted)]">
               {renderTableHeaders()}
             </thead>
             <tbody>
@@ -531,13 +531,13 @@ const LeagueStandings = ({
 
       {/* Table Legend (Only for Overall view with zones enabled) */}
       {showZones && tableView === 'overall' && sortedStandings.length > 0 && (
-        <div className="px-4 py-3 bg-gray-700 border-t border-gray-600 text-xs text-gray-400 flex space-x-6">
+        <div className="px-4 py-3 bg-[var(--bg-tertiary)] border-t border-[var(--glass-border)] text-xs text-[var(--text-muted)] flex space-x-6">
           <div className="flex items-center space-x-2">
-            <div className="w-3 h-3 bg-blue-500 rounded-sm"></div>
+            <div className="w-3 h-3 bg-[var(--accent)] rounded-sm"></div>
             <span>Champions League</span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="w-3 h-3 bg-red-500 rounded-sm"></div>
+            <div className="w-3 h-3 bg-[var(--danger)] rounded-sm"></div>
             <span>Relegation</span>
           </div>
         </div>
@@ -545,8 +545,8 @@ const LeagueStandings = ({
 
       {/* Betting Insight for Home/Away */}
       {tableView !== 'overall' && sortedStandings.length > 0 && (
-        <div className="px-4 py-3 bg-gray-700 border-t border-gray-600 text-xs text-gray-400 flex items-start gap-2">
-          <AppIcon name="stats" size="md" className="text-gray-400 mt-0.5 flex-shrink-0" />
+        <div className="px-4 py-3 bg-[var(--bg-tertiary)] border-t border-[var(--glass-border)] text-xs text-[var(--text-muted)] flex items-start gap-2">
+          <AppIcon name="stats" size="md" className="text-[var(--text-muted)] mt-0.5 flex-shrink-0" />
           <p>
             <strong>Betting Insight:</strong> {tableView === 'home'
               ? 'Home table shows how teams perform at their own stadium. Great for identifying home-field advantage.'
