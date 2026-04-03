@@ -242,7 +242,7 @@ const CompetitionLogo = ({ competition, size = 'md', withBackground = false }) =
   
   if (withBackground) {
     return (
-      <div className={`${containerClass} bg-white rounded-full flex items-center justify-center flex-shrink-0 p-1`}>
+      <div className={`${containerClass} bg-[var(--bg-tertiary)] rounded-full flex items-center justify-center flex-shrink-0 p-1`}>
         {logoElement}
       </div>
     );

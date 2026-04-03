@@ -295,11 +295,11 @@ function FixtureLegend() {
   return (
     <div className="text-xs text-[var(--text-muted)] flex items-center space-x-4 mb-2">
       <div className="flex items-center space-x-1">
-        <div className="w-3 h-3 bg-[var(--success)] rounded">
+        <div className="w-3 h-3 bg-[var(--success)] rounded"></div>
         <span>Live Match</span>
       </div>
       <div className="flex items-center space-x-1">
-        <div className="w-3 h-3 bg-[var(--text-muted)] rounded">
+        <div className="w-3 h-3 bg-[var(--text-muted)] rounded"></div>
         <span>Finished</span>
       </div>
     </div>
@@ -525,7 +525,7 @@ function FixtureCard({ fixture, timezone, temperatureUnit }) {
       {weather && (
         <div className="mt-1 text-sm text-[var(--text-muted)] text-center flex items-center justify-center space-x-2">
           {weather.iconUrl && (
-            <div className="bg-gradient-to-b from-sky-100 to-slate-200 rounded-full p-1 shadow-sm">
+            <div className="bg-[var(--bg-tertiary)] rounded-full p-1 shadow-sm">
               <img src={weather.iconUrl} alt={weather.label} className="w-8 h-8" />
             </div>
           )}

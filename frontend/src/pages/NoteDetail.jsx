@@ -6,10 +6,13 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { notesApi } from '../api/client';
+import { formatDate as formatDateUtil } from '../utils/formatters';
 
 const NoteDetail = () => {
   const { id } = useParams();
-  const { token } = useAuth();
+  const { token, user } = useAuth();
+  const timezone = user?.timezone || 'America/New_York';
+  const dateFormat = user?.dateFormat || 'US';
   const navigate = useNavigate();
 
   const [note, setNote] = useState(null);
@@ -81,15 +84,8 @@ const NoteDetail = () => {
     }
   };
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleString(undefined, {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
+  // Use centralized formatter with user preferences
+  const formatDate = (dateString) => formatDateUtil(dateString, timezone, dateFormat);
 
   if (loading) {
     return (

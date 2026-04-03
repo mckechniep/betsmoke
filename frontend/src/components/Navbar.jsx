@@ -4,16 +4,18 @@
 // Responsive navbar with mobile hamburger menu
 
 import { useState, useRef, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { adminApi } from '../api/client';
 import AppIcon from './AppIcon';
+import logoMark from '../assets/logo-mark.png';
 
 const Navbar = () => {
   const { isAuthenticated, user, logout, token } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
 
   // ============================================
   // STATE
@@ -57,7 +59,7 @@ const Navbar = () => {
   // Close mobile menu on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
-  }, [navigate]);
+  }, [location.pathname]);
 
   // ============================================
   // HANDLERS
@@ -164,7 +166,8 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center" onClick={closeMobileMenu}>
+          <Link to="/" className="flex items-center gap-2" onClick={closeMobileMenu}>
+            <img src={logoMark} alt="BetSmoke" className="h-8 w-8" />
             <span
               className="text-xl font-bold tracking-tight"
               style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}

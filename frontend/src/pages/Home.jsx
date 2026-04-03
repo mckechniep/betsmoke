@@ -9,11 +9,15 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { dataApi } from '../api/client';
 import LeagueStandings from '../components/LeagueStandings';
 import AppIcon from '../components/AppIcon';
-import heroLogo from '../assets/logo-hero-size-2.png';
-import aiProbabilityImage from '../assets/ai-probability-betsmoke-3.png';
+import heroVideoDark from '../assets/betsmoke-hero-loop.mp4';
+import heroVideoLight from '../assets/betsmoke-hero-loop-light.mp4';
+import aiBrainBlue from '../assets/icons8-artificial-intelligence-brain-100.png';
+import aiBrainDarkBlue from '../assets/icons8-artificial-intelligence-brain-100-darker-blue.png';
+
 
 // Premier League ID in SportsMonks
 const PREMIER_LEAGUE_ID = 8;
@@ -22,6 +26,7 @@ const PREMIER_LEAGUE_ID = 8;
 // LANDING PAGE (Non-Authenticated Users)
 // ============================================
 const LandingPage = () => {
+  const { theme } = useTheme();
   // State for Premier League logo
   const [plLogo, setPlLogo] = useState(null);
 
@@ -42,12 +47,25 @@ const LandingPage = () => {
     <div className="space-y-12 bg-[var(--bg-primary)] -mx-4 px-4 -my-6 py-6 min-h-screen text-[var(--text-primary)]">
       {/* Hero Section */}
       <div className="rounded-lg mx-2 md:mx-0">
-        {/* Hero Logo */}
-        <img
-          src={heroLogo}
-          alt="BetSmoke"
-          className="w-full md:max-w-xl md:mx-auto rounded-lg"
-        />
+        {/* Hero Logo — radial fade mask so edges blend into page background */}
+        <div className="flex justify-center">
+          <div
+            className="w-full md:max-w-xl"
+            style={{
+              WebkitMaskImage: 'radial-gradient(ellipse 55% 50% at center, black 20%, transparent 85%)',
+              maskImage: 'radial-gradient(ellipse 55% 50% at center, black 20%, transparent 85%)',
+            }}
+          >
+            <video
+              src={theme === 'light' ? heroVideoLight : heroVideoDark}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full"
+            />
+          </div>
+        </div>
         {/* Text and navigation below the logo */}
         <div className="glass py-8 mt-6">
           <div className="grid md:grid-cols-3 gap-4 px-6 max-w-4xl mx-auto">
@@ -107,9 +125,9 @@ const LandingPage = () => {
       <div className="glass mx-2 px-6 py-8">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-6">
           <img
-            src={aiProbabilityImage}
+            src={theme === 'light' ? aiBrainDarkBlue : aiBrainBlue}
             alt="AI Predictions"
-            className="w-24 h-24 object-contain"
+            className="w-16 h-16 object-contain"
           />
           <div className="flex-1 text-center md:text-left">
             <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">

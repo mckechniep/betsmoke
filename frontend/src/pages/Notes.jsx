@@ -15,6 +15,7 @@ import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import { useAuth } from '../context/AuthContext';
 import { notesApi, dataApi } from '../api/client';
 import AppIcon from '../components/AppIcon';
+import { formatDate as formatDateUtil } from '../utils/formatters';
 
 // ============================================
 // CONSTANTS
@@ -40,17 +41,11 @@ const getContextIconName = (contextType) => {
 };
 
 // ============================================
-// HELPER: Format date
+// HELPER: Format date (uses centralized formatters)
 // ============================================
-const formatDate = (dateString) => {
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit'
-  });
-};
+// Note: formatDateUtil is imported from utils/formatters.
+// Wrapper used in component to inject user preferences.
+// See formatNoteDate() inside NotesPage component below.
 
 // ============================================
 // TEAM SEARCH INPUT COMPONENT
@@ -697,7 +692,7 @@ const AddLinkInline = ({ onAdd, onCancel, existingTypes }) => {
       >
         {CONTEXT_TYPES.filter(t => t.value !== 'all').map(type => (
           <option key={type.value} value={type.value}>
-            {type.icon} {type.label}
+            {type.label}
           </option>
         ))}
       </select>
@@ -1189,7 +1184,7 @@ const NoteCard = ({ note, onEdit, onDelete }) => {
 
           {/* Date */}
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            {formatDate(note.updatedAt || note.createdAt)}
+            {formatNoteDate(note.updatedAt || note.createdAt)}
           </p>
 
           {/* Content preview */}
@@ -1238,8 +1233,13 @@ const NoteCard = ({ note, onEdit, onDelete }) => {
 // MAIN NOTES PAGE COMPONENT
 // ============================================
 const Notes = () => {
-  const { token } = useAuth();
-  
+  const { token, user } = useAuth();
+  const timezone = user?.timezone || 'America/New_York';
+  const dateFormat = user?.dateFormat || 'US';
+
+  // Helper: format note timestamps using centralized formatter
+  const formatNoteDate = (dateString) => formatDateUtil(dateString, timezone, dateFormat);
+
   // Data state
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -1457,7 +1457,7 @@ const Notes = () => {
                   : 'bg-[var(--bg-tertiary)] text-[var(--text-muted)] hover:bg-[var(--bg-tertiary)]'
                 }`}
             >
-              {type.icon} {type.label}
+              <AppIcon name={type.iconName} size="xs" /> {type.label}
               {linkTypeCounts[type.value] > 0 && (
                 <span className={`ml-1.5 px-1.5 py-0.5 rounded-full text-xs
                   ${filterType === type.value

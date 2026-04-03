@@ -19,42 +19,14 @@
 
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { dataApi } from '../api/client';
 import AppIcon from './AppIcon';
-
-// ============================================
-// HELPER: Format date for display
-// ============================================
-const formatDate = (dateString) => {
-  if (!dateString) return 'TBD';
-  
-  // Parse as UTC to avoid timezone issues
-  const date = new Date(dateString + 'Z');
-  
-  return date.toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'America/New_York'
-  });
-};
-
-// ============================================
-// HELPER: Format time for display
-// ============================================
-const formatTime = (dateString) => {
-  if (!dateString) return '';
-  
-  // Parse as UTC to avoid timezone issues
-  const date = new Date(dateString + 'Z');
-  
-  return date.toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    timeZone: 'America/New_York'
-  });
-};
+import {
+  formatTime as formatTimeUtil,
+  formatDate as formatDateUtil,
+  formatShortDate as formatShortDateUtil
+} from '../utils/formatters';
 
 // ============================================
 // HELPER: Get match state display
@@ -147,6 +119,21 @@ const CupCompetition = ({
   leagueLogo = null,      // URL to league logo image
   accentColor = 'blue'    // Tailwind color: red, green, blue, purple, etc.
 }) => {
+  // User preferences for date/time formatting
+  const { user } = useAuth();
+  const timezone = user?.timezone || 'America/New_York';
+  const dateFormat = user?.dateFormat || 'US';
+
+  // Preference-aware date/time helpers
+  const formatDate = (dateString) => {
+    if (!dateString) return 'TBD';
+    return formatShortDateUtil(dateString, timezone, dateFormat);
+  };
+  const formatTime = (dateString) => {
+    if (!dateString) return '';
+    return formatTimeUtil(dateString, timezone);
+  };
+
   // State for seasons dropdown
   const [seasons, setSeasons] = useState([]);
   const [selectedSeasonId, setSelectedSeasonId] = useState(null);
@@ -458,7 +445,7 @@ const CupCompetition = ({
                   {formatDate(fixture.starting_at)}
                 </div>
                 <div className="text-xs text-[var(--text-muted)]">
-                  {formatTime(fixture.starting_at)} ET
+                  {formatTime(fixture.starting_at)}
                 </div>
               </div>
             )}

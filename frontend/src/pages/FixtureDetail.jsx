@@ -2448,8 +2448,6 @@ const FixtureDetail = () => {
       .filter(bm => bm.hasValid1X2) // Only show bookmakers with valid 1X2 odds
       .sort((a, b) => a.name.localeCompare(b.name)); // Sort alphabetically
     
-    console.log('[DEBUG Odds] Bookmakers with valid 1X2 odds:', bookmakersWithValid1X2.map(b => b.name));
-    
     setBookmakers(bookmakersWithValid1X2);
     
     // Set default selection: prefer Betfair (4) and Unibet (9) if available
@@ -2553,17 +2551,10 @@ const FixtureDetail = () => {
 
     // Helper to calculate form from fixtures
     const calculateForm = (fixtures, teamId) => {
-      // DEBUG: Log raw fixtures received
-      console.log('[DEBUG Recent Form] Raw fixtures for team', teamId, ':', fixtures.length, 'total');
-      console.log('[DEBUG Recent Form] Sample fixture state:', fixtures[0]?.state);
-      
-      const finishedMatches = fixtures.filter(f => f.state?.state === 'FT');
-      console.log('[DEBUG Recent Form] Finished matches (FT):', finishedMatches.length);
-      
-      if (finishedMatches.length === 0) {
-        console.log('[DEBUG Recent Form] No finished matches found! Check if state is included in API response.');
-        console.log('[DEBUG Recent Form] Available states in fixtures:', fixtures.map(f => f.state).slice(0, 5));
-      }
+      const finishedMatches = fixtures.filter(f => {
+        const state = (f.state?.short_name || '').toLowerCase();
+        return ['ft', 'aet', 'ftp'].includes(state);
+      });
       
       return finishedMatches
         .sort((a, b) => new Date(b.starting_at) - new Date(a.starting_at)) // Most recent first
@@ -2797,7 +2788,11 @@ const FixtureDetail = () => {
       {/* ============================================ */}
       <div className="glass overflow-hidden">
         {/* League banner */}
-        <div className="bg-gradient-to-r from-purple-700 to-purple-900 px-4 py-2 text-white text-sm flex items-center justify-between">
+        <div className={`bg-gradient-to-r px-4 py-2 text-white text-sm flex items-center justify-between ${
+          fixture.league_id === 24 ? 'from-red-700 to-red-900'
+            : fixture.league_id === 27 ? 'from-green-700 to-green-900'
+            : 'from-purple-700 to-purple-900'
+        }`}>
           <span>{fixture.league?.name || 'League'}</span>
           {isLive && (
             <span className="bg-[var(--success)] px-2 py-0.5 rounded text-xs font-bold animate-pulse text-white">
@@ -2926,7 +2921,7 @@ const FixtureDetail = () => {
                   </div>
                   {weather.iconUrl && (
                     <div className="flex justify-center mt-1">
-                      <div className="bg-gradient-to-b from-sky-100 to-slate-200 rounded-full p-1 shadow-sm">
+                      <div className="bg-[var(--bg-tertiary)] rounded-full p-1 shadow-sm">
                         <img
                           src={weather.iconUrl}
                           alt={weather.label}

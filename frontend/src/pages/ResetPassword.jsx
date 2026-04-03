@@ -72,7 +72,7 @@ const ResetPassword = () => {
   // -----------------------------------------
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-tertiary)] py-12 px-4">
+      <div className="flex items-center justify-center py-12 px-4">
         <div className="max-w-md w-full glass p-8 text-center">
           <div className="w-16 h-16 bg-[var(--success-muted)] rounded-full flex items-center justify-center mx-auto mb-4">
             <span className="text-3xl">✓</span>
@@ -101,7 +101,7 @@ const ResetPassword = () => {
   // RENDER: FORM
   // -----------------------------------------
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-tertiary)] py-12 px-4">
+    <div className="flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full glass p-8">
         <h1
           className="text-2xl font-bold text-center mb-2"

@@ -3,6 +3,7 @@
 // ============================================
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { AuthProvider } from './context/AuthContext';
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -24,7 +25,7 @@ import AccountSettings from './pages/AccountSettings';
 import ModelPerformance from './pages/ModelPerformance';
 import ModelArchitecture from './pages/ModelArchitecture';
 
-function App() {
+const App = () => {
   return (
     <AuthProvider>
       <BrowserRouter>
@@ -73,6 +74,7 @@ function App() {
             />
           </Routes>
         </Layout>
+        <Analytics />
       </BrowserRouter>
     </AuthProvider>
   );

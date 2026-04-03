@@ -92,7 +92,7 @@ const ForgotPassword = () => {
   // RENDER
   // -----------------------------------------
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-tertiary)] py-12 px-4">
+    <div className="flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full glass p-8">
         <h1
           className="text-2xl font-bold text-center mb-2"
