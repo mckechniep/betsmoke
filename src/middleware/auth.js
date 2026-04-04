@@ -66,8 +66,10 @@ const authMiddleware = (req, res, next) => {
   
   try {
     // Verify and decode the token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ['HS256']
+    });
+
     // -----------------------------------------
     // STEP 5: Attach user info to the request
     // -----------------------------------------
@@ -170,7 +172,9 @@ const optionalAuthMiddleware = (req, res, next) => {
   const token = parts[1];
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ['HS256']
+    });
     req.user = { userId: decoded.userId };
   } catch {
     // Invalid/expired token - treat as anonymous

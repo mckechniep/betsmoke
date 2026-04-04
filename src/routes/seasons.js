@@ -48,7 +48,6 @@ router.get('/', async (req, res) => {
     console.error('Get all seasons error:', error);
     res.status(500).json({
       error: 'Failed to get seasons',
-      details: error.message
     });
   }
 });
@@ -102,7 +101,6 @@ router.get('/leagues/:leagueId', async (req, res) => {
     console.error('Get seasons by league error:', error);
     res.status(500).json({
       error: 'Failed to get seasons for league',
-      details: error.message
     });
   }
 });
@@ -149,7 +147,6 @@ router.get('/:id', async (req, res) => {
     console.error('Get season by ID error:', error);
     res.status(500).json({
       error: 'Failed to get season',
-      details: error.message
     });
   }
 });

@@ -32,7 +32,8 @@
       "Bash(ffprobe -v quiet -print_format json -show_format /home/mckechniep/projects/betsmoke/frontend/src/assets/betsmoke-hero-loop-light.mp4)",
       "Bash(ffmpeg -i /home/mckechniep/projects/betsmoke/frontend/src/assets/betsmoke-hero-loop-light.mp4 -vf \"select=eq\\(n\\\\,0\\)\" -vframes 1 /tmp/light-frame-start.png -y)",
       "Bash(ffmpeg -i /home/mckechniep/projects/betsmoke/frontend/src/assets/betsmoke-hero-loop-light.mp4 -vf \"select=eq\\(n\\\\,120\\)\" -vframes 1 /tmp/light-frame-mid.png -y)",
-      "Bash(ffmpeg -i /home/mckechniep/projects/betsmoke/frontend/src/assets/betsmoke-hero-loop-light.mp4 -vf \"select=eq\\(n\\\\,149\\)\" -vframes 1 /tmp/light-frame-end.png -y)"
+      "Bash(ffmpeg -i /home/mckechniep/projects/betsmoke/frontend/src/assets/betsmoke-hero-loop-light.mp4 -vf \"select=eq\\(n\\\\,149\\)\" -vframes 1 /tmp/light-frame-end.png -y)",
+      "Bash(npm audit:*)"
     ]
   },
   "enableAllProjectMcpServers": true,

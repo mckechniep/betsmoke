@@ -51,7 +51,6 @@ router.get('/', async (req, res) => {
     console.error('Get all leagues error:', error);
     res.status(500).json({
       error: 'Failed to get leagues',
-      details: error.message
     });
   }
 });
@@ -92,7 +91,6 @@ router.get('/search/:query', async (req, res) => {
     console.error('Search leagues error:', error);
     res.status(500).json({
       error: 'Failed to search leagues',
-      details: error.message
     });
   }
 });
@@ -140,7 +138,6 @@ router.get('/:id', async (req, res) => {
     console.error('Get league by ID error:', error);
     res.status(500).json({
       error: 'Failed to get league',
-      details: error.message
     });
   }
 });

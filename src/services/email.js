@@ -52,11 +52,10 @@ const getMailjetClient = () => {
 export const sendPasswordResetEmail = async (toEmail, toName, resetToken) => {
   const client = getMailjetClient();
   
-  // If Mailjet isn't configured, log the token for development
+  // If Mailjet isn't configured, log a notice (but never the token itself)
   if (!client) {
     console.log('📧 [DEV MODE] Password reset email would be sent to:', toEmail);
-    console.log('📧 [DEV MODE] Reset token:', resetToken);
-    console.log('📧 [DEV MODE] Reset link:', `${process.env.FRONTEND_URL}/reset-password?token=${resetToken}`);
+    console.log('📧 [DEV MODE] Token generated (check database for hashed value)');
     return { success: true, devMode: true };
   }
 

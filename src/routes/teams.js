@@ -90,7 +90,6 @@ router.get('/search/:query', async (req, res) => {
     console.error('Team search error:', error);
     res.status(500).json({ 
       error: 'Failed to search teams',
-      details: error.message 
     });
   }
 });
@@ -199,7 +198,6 @@ router.get('/h2h/:team1Id/:team2Id', async (req, res) => {
     console.error('Head-to-head error:', error);
     res.status(500).json({ 
       error: 'Failed to get head-to-head data',
-      details: error.message 
     });
   }
 });
@@ -250,7 +248,6 @@ router.get('/:id/stats/seasons/:seasonId', async (req, res) => {
     console.error('Get team stats by season error:', error);
     res.status(500).json({ 
       error: 'Failed to get team statistics for season',
-      details: error.message 
     });
   }
 });
@@ -292,7 +289,6 @@ router.get('/:id/stats', async (req, res) => {
     console.error('Get team stats error:', error);
     res.status(500).json({ 
       error: 'Failed to get team statistics',
-      details: error.message 
     });
   }
 });
@@ -329,7 +325,6 @@ router.get('/:id/squad', async (req, res) => {
     console.error('Get team squad error:', error);
     res.status(500).json({ 
       error: 'Failed to get team squad',
-      details: error.message 
     });
   }
 });
@@ -373,7 +368,6 @@ router.get('/:id/squad/seasons/:seasonId', async (req, res) => {
     console.error('Get team squad by season error:', error);
     res.status(500).json({ 
       error: 'Failed to get team squad for season',
-      details: error.message 
     });
   }
 });
@@ -567,7 +561,6 @@ router.get('/:id/fullsquad/seasons/:seasonId', async (req, res) => {
     console.error('Get team full squad error:', error);
     res.status(500).json({ 
       error: 'Failed to get team squad with statistics',
-      details: error.message 
     });
   }
 });
@@ -674,7 +667,6 @@ router.get('/:id/topstats/seasons/:seasonId', async (req, res) => {
     console.error('Get team top stats error:', error);
     res.status(500).json({ 
       error: 'Failed to get team top scorers and assists',
-      details: error.message 
     });
   }
 });
@@ -711,7 +703,6 @@ router.get('/:id/transfers', async (req, res) => {
     console.error('Get team transfers error:', error);
     res.status(500).json({ 
       error: 'Failed to get team transfers',
-      details: error.message 
     });
   }
 });
@@ -749,7 +740,6 @@ router.get('/:id/seasons', async (req, res) => {
     console.error('Get team seasons error:', error);
     res.status(500).json({ 
       error: 'Failed to get team seasons',
-      details: error.message 
     });
   }
 });
@@ -786,7 +776,6 @@ router.get('/:id/schedule', async (req, res) => {
     console.error('Get team schedule error:', error);
     res.status(500).json({ 
       error: 'Failed to get team schedule',
-      details: error.message 
     });
   }
 });
@@ -825,7 +814,6 @@ router.get('/coaches/search/:query', async (req, res) => {
     console.error('Coach search error:', error);
     res.status(500).json({ 
       error: 'Failed to search coaches',
-      details: error.message 
     });
   }
 });
@@ -865,7 +853,6 @@ router.get('/coaches/:id', async (req, res) => {
     console.error('Get coach error:', error);
     res.status(500).json({ 
       error: 'Failed to get coach',
-      details: error.message 
     });
   }
 });
@@ -1074,7 +1061,6 @@ router.get('/:id/corners/seasons/:seasonId', async (req, res) => {
     console.error('Get team corner averages error:', error);
     res.status(500).json({ 
       error: 'Failed to get team corner averages',
-      details: error.message 
     });
   }
 });
@@ -1149,7 +1135,6 @@ router.get('/:id', async (req, res) => {
     console.error('Get team error:', error);
     res.status(500).json({ 
       error: 'Failed to get team',
-      details: error.message 
     });
   }
 });

@@ -146,7 +146,6 @@ router.get('/date/:date', async (req, res) => {
     console.error('Fixtures by date error:', error);
     res.status(500).json({ 
       error: 'Failed to get fixtures',
-      details: error.message 
     });
   }
 });
@@ -222,7 +221,6 @@ router.get('/between/:startDate/:endDate', async (req, res) => {
     console.error('Fixtures by date range error:', error);
     res.status(500).json({ 
       error: 'Failed to get fixtures',
-      details: error.message 
     });
   }
 });
@@ -301,7 +299,6 @@ router.get('/between/:startDate/:endDate/team/:teamId', async (req, res) => {
     console.error('Team fixtures by date range error:', error);
     res.status(500).json({ 
       error: 'Failed to get fixtures',
-      details: error.message 
     });
   }
 });
@@ -347,7 +344,6 @@ router.get('/search/:query', async (req, res) => {
     console.error('Fixture search error:', error);
     res.status(500).json({ 
       error: 'Failed to search fixtures',
-      details: error.message 
     });
   }
 });
@@ -398,7 +394,6 @@ router.get('/seasons/:seasonId', async (req, res) => {
     console.error('Get stages error:', error);
     res.status(500).json({ 
       error: 'Failed to get stages',
-      details: error.message 
     });
   }
 });
@@ -448,7 +443,6 @@ router.get('/:id/predictions', async (req, res) => {
     console.error('Get predictions error:', error);
     res.status(500).json({ 
       error: 'Failed to get predictions',
-      details: error.message 
     });
   }
 });
@@ -509,7 +503,6 @@ router.get('/:id', async (req, res) => {
     console.error('Get fixture error:', error);
     res.status(500).json({ 
       error: 'Failed to get fixture',
-      details: error.message 
     });
   }
 });

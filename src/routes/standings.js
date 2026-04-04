@@ -56,7 +56,6 @@ router.get('/seasons/:seasonId', async (req, res) => {
     console.error('Get standings by season error:', error);
     res.status(500).json({
       error: 'Failed to get standings',
-      details: error.message
     });
   }
 });

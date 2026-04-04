@@ -49,7 +49,6 @@ router.get('/search/:query', async (req, res) => {
     console.error('Player search error:', error);
     res.status(500).json({ 
       error: 'Failed to search players',
-      details: error.message 
     });
   }
 });
@@ -92,7 +91,6 @@ router.get('/:id', async (req, res) => {
     console.error('Get player error:', error);
     res.status(500).json({ 
       error: 'Failed to get player',
-      details: error.message 
     });
   }
 });

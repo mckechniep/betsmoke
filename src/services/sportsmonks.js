@@ -40,22 +40,21 @@ async function makeRequest(endpoint, includes = [], useOddsBaseUrl = false) {
   const baseUrl = useOddsBaseUrl ? ODDS_BASE_URL : BASE_URL;
   let url = `${baseUrl}${endpoint}`;
 
-  // Add the API token as a query parameter
-  // Check if URL already has query params (contains ?)
-  const separator = url.includes('?') ? '&' : '?';
-  url += `${separator}api_token=${API_KEY}`;
-
   // Add includes if provided (e.g., statistics, players, etc.)
   // Includes enrich the response with related data
   if (includes.length > 0) {
-    url += `&include=${includes.join(';')}`;
+    const separator = url.includes('?') ? '&' : '?';
+    url += `${separator}include=${includes.join(';')}`;
   }
 
   console.log(`[SportsMonks] Requesting: ${endpoint}`); // Log for debugging
 
   try {
     // Make the HTTP request using fetch (built into Node 18+)
-    const response = await fetch(url);
+    // API key sent via Authorization header (not query param) to avoid logging exposure
+    const response = await fetch(url, {
+      headers: { 'Authorization': API_KEY }
+    });
 
     // Parse the JSON response
     const data = await response.json();
@@ -94,14 +93,17 @@ async function makeRequestPaginated(endpoint, includes = [], useOddsBaseUrl = fa
     // Build URL with pagination params
     let url = `${baseUrl}${endpoint}`;
     const separator = url.includes('?') ? '&' : '?';
-    url += `${separator}api_token=${API_KEY}&per_page=50&page=${currentPage}`;
+    url += `${separator}per_page=50&page=${currentPage}`;
 
     if (includes.length > 0) {
       url += `&include=${includes.join(';')}`;
     }
 
     try {
-      const response = await fetch(url);
+      // API key sent via Authorization header (not query param)
+      const response = await fetch(url, {
+        headers: { 'Authorization': API_KEY }
+      });
       const data = await response.json();
 
       if (!response.ok) {

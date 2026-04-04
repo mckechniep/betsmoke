@@ -50,7 +50,6 @@ router.get('/', async (req, res) => {
     console.error('Get live scores error:', error);
     res.status(500).json({
       error: 'Failed to get live scores',
-      details: error.message
     });
   }
 });
@@ -81,7 +80,6 @@ router.get('/inplay', async (req, res) => {
     console.error('Get in-play scores error:', error);
     res.status(500).json({
       error: 'Failed to get in-play scores',
-      details: error.message
     });
   }
 });

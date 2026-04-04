@@ -98,9 +98,9 @@ router.post('/register', async (req, res) => {
     }
 
     // Password length
-    if (password.length < 6) {
+    if (password.length < 8) {
       return res.status(400).json({
-        error: 'Password must be at least 6 characters'
+        error: 'Password must be at least 8 characters'
       });
     }
 
@@ -233,7 +233,7 @@ router.post('/login', async (req, res) => {
     const token = jwt.sign(
       { userId: user.id },
       process.env.JWT_SECRET,
-      { expiresIn: '7d' }
+      { algorithm: 'HS256', expiresIn: '7d' }
     );
 
     // Return token and user info (including preferences)
@@ -423,9 +423,9 @@ router.patch('/password', authMiddleware, async (req, res) => {
       });
     }
 
-    if (newPassword.length < 6) {
+    if (newPassword.length < 8) {
       return res.status(400).json({
-        error: 'New password must be at least 6 characters'
+        error: 'New password must be at least 8 characters'
       });
     }
 
@@ -622,9 +622,9 @@ router.post('/reset-password', async (req, res) => {
       });
     }
 
-    if (newPassword.length < 6) {
+    if (newPassword.length < 8) {
       return res.status(400).json({
-        error: 'Password must be at least 6 characters'
+        error: 'Password must be at least 8 characters'
       });
     }
 

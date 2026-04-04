@@ -4,6 +4,7 @@
 
 import express from 'express';     // Web framework
 import cors from 'cors';           // Allows frontend to talk to backend
+import helmet from 'helmet';       // Sets security HTTP headers
 import dotenv from 'dotenv';       // Loads .env variables
 import prisma from './db.js';     // Database client
 
@@ -44,8 +45,18 @@ const PORT = process.env.PORT || 3001;
 // Parse JSON request bodies (so we can read req.body)
 app.use(express.json());
 
-// Enable CORS (so React frontend can call this API)
-app.use(cors());
+// Security headers (CSP, X-Frame-Options, HSTS, etc.)
+app.use(helmet());
+
+// Enable CORS (restrict to allowed origins only)
+const allowedOrigins = process.env.CORS_ORIGINS
+  ? process.env.CORS_ORIGINS.split(',')
+  : ['http://localhost:5173'];
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true
+}));
 
 // Global rate limiter - baseline protection for all routes
 // 300 requests per 15 minutes per IP
@@ -65,7 +76,8 @@ app.get('/health', (req, res) => {
 });
 
 // Database check route - confirms we can reach Postgres
-app.get('/db-health', async (req, res) => {
+// Protected behind admin auth to prevent info disclosure
+app.get('/db-health', authMiddleware, adminMiddleware, async (req, res) => {
   try {
     // Try to count users (will be 0, but proves connection works)
     const userCount = await prisma.user.count();
@@ -75,10 +87,10 @@ app.get('/db-health', async (req, res) => {
       userCount: userCount
     });
   } catch (error) {
+    console.error('Database health check failed:', error.message);
     res.status(500).json({
       status: 'error',
-      message: 'Database connection failed',
-      error: error.message
+      message: 'Database connection failed'
     });
   }
 });
@@ -184,10 +196,10 @@ app.get('/types/status', async (req, res) => {
       cache: status
     });
   } catch (error) {
+    console.error('Cache status error:', error.message);
     res.status(500).json({
       status: 'error',
-      message: 'Failed to get cache status',
-      error: error.message
+      message: 'Failed to get cache status'
     });
   }
 });
@@ -215,8 +227,7 @@ app.post('/admin/types/sync', authMiddleware, adminMiddleware, async (req, res) 
     console.error('[Admin] Types sync failed:', error.message);
     res.status(500).json({
       status: 'error',
-      message: 'Failed to sync types',
-      error: error.message
+      message: 'Failed to sync types'
     });
   }
 });

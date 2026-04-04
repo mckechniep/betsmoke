@@ -58,7 +58,6 @@ router.get('/seasons/:seasonId', async (req, res) => {
     console.error('Get top scorers error:', error);
     res.status(500).json({
       error: 'Failed to get top scorers',
-      details: error.message
     });
   }
 });

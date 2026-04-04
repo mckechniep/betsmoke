@@ -63,7 +63,6 @@ router.get('/predictability/leagues/:leagueId', async (req, res) => {
     console.error('Get predictability by league error:', error);
     res.status(500).json({
       error: 'Failed to get prediction model performance',
-      details: error.message
     });
   }
 });

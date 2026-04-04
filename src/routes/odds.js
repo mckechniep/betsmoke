@@ -66,7 +66,6 @@ router.get('/fixtures/:fixtureId', async (req, res) => {
     console.error('Get odds by fixture error:', error);
     res.status(500).json({ 
       error: 'Failed to get odds',
-      details: error.message 
     });
   }
 });
@@ -110,7 +109,6 @@ router.get('/fixtures/:fixtureId/bookmakers/:bookmakerId', async (req, res) => {
     console.error('Get odds by fixture and bookmaker error:', error);
     res.status(500).json({ 
       error: 'Failed to get odds',
-      details: error.message 
     });
   }
 });
@@ -161,7 +159,6 @@ router.get('/fixtures/:fixtureId/markets/:marketId', async (req, res) => {
     console.error('Get odds by fixture and market error:', error);
     res.status(500).json({ 
       error: 'Failed to get odds',
-      details: error.message 
     });
   }
 });
@@ -192,7 +189,6 @@ router.get('/bookmakers', async (req, res) => {
     console.error('Get all bookmakers error:', error);
     res.status(500).json({ 
       error: 'Failed to get bookmakers',
-      details: error.message 
     });
   }
 });
@@ -234,7 +230,6 @@ router.get('/bookmakers/:id', async (req, res) => {
     console.error('Get bookmaker by ID error:', error);
     res.status(500).json({ 
       error: 'Failed to get bookmaker',
-      details: error.message 
     });
   }
 });
@@ -265,7 +260,6 @@ router.get('/markets', async (req, res) => {
     console.error('Get all markets error:', error);
     res.status(500).json({ 
       error: 'Failed to get markets',
-      details: error.message 
     });
   }
 });
@@ -302,7 +296,6 @@ router.get('/markets/search/:query', async (req, res) => {
     console.error('Search markets error:', error);
     res.status(500).json({ 
       error: 'Failed to search markets',
-      details: error.message 
     });
   }
 });
@@ -344,7 +337,6 @@ router.get('/markets/:id', async (req, res) => {
     console.error('Get market by ID error:', error);
     res.status(500).json({ 
       error: 'Failed to get market',
-      details: error.message 
     });
   }
 });
